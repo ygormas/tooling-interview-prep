@@ -6,13 +6,6 @@ const I18N = {
     langName: 'Português',
     setupBadge: 'Primeiros passos',
     setupTitle: 'Prepare sua entrevista',
-    setupIntro: 'Monte seu roteiro em três passos, com a IA que você preferir. Depois, treine aqui com cronômetro e teleprompter.',
-    step1Title: '1. Reúna suas informações',
-    step1Desc: 'Preencha a Parte A, com seu perfil, uma única vez. Preencha a Parte B para cada vaga.',
-    step2Title: '2. Gere o roteiro com sua IA',
-    step2Desc: 'Anexe suas informações e o currículo em uma conversa nova e cole as instruções deste modelo.',
-    step3Title: '3. Traga o roteiro para cá',
-    step3Desc: 'Envie o arquivo .md ou cole o texto.',
     btnViewTemplate: 'Visualizar',
     btnCopyMd: 'Copiar .MD',
     btnDownloadMd: 'Baixar .MD',
@@ -74,13 +67,6 @@ const I18N = {
     langName: 'English',
     setupBadge: 'Getting started',
     setupTitle: 'Prepare for your interview',
-    setupIntro: 'Build your script in three steps with the AI tool you prefer. Then practice here with a timer and teleprompter.',
-    step1Title: '1. Gather your information',
-    step1Desc: 'Fill in Part A, your profile, only once. Fill in Part B for each job.',
-    step2Title: '2. Create the script with your AI tool',
-    step2Desc: 'Attach your information and resume to a new chat, then paste the instructions from this template.',
-    step3Title: '3. Bring your script here',
-    step3Desc: 'Upload the .md file or paste the text.',
     btnViewTemplate: 'Preview',
     btnCopyMd: 'Copy .MD',
     btnDownloadMd: 'Download .MD',
@@ -142,13 +128,6 @@ const I18N = {
     langName: 'Español',
     setupBadge: 'Primeros pasos',
     setupTitle: 'Prepara tu entrevista',
-    setupIntro: 'Crea tu guion en tres pasos con la IA que prefieras. Después, practica aquí con cronómetro y teleprompter.',
-    step1Title: '1. Reúne tu información',
-    step1Desc: 'Completa la Parte A, con tu perfil, una sola vez. Completa la Parte B para cada puesto.',
-    step2Title: '2. Genera el guion con tu IA',
-    step2Desc: 'Adjunta tu información y tu currículum en un chat nuevo y pega las instrucciones de esta plantilla.',
-    step3Title: '3. Trae tu guion aquí',
-    step3Desc: 'Sube el archivo .md o pega el texto.',
     btnViewTemplate: 'Ver Plantilla',
     btnCopyMd: 'Copiar .MD',
     btnDownloadMd: 'Descargar .MD',
@@ -210,13 +189,6 @@ const I18N = {
     langName: 'Français',
     setupBadge: 'Premiers pas',
     setupTitle: 'Préparez votre entretien',
-    setupIntro: 'Créez votre script en trois étapes avec l’IA de votre choix. Entraînez-vous ensuite ici avec un chronomètre et un téléprompteur.',
-    step1Title: '1. Rassemblez vos informations',
-    step1Desc: 'Remplissez la partie A, votre profil, une seule fois. Remplissez la partie B pour chaque poste.',
-    step2Title: '2. Générez le script avec votre IA',
-    step2Desc: 'Joignez vos informations et votre CV à une nouvelle conversation, puis collez les instructions de ce modèle.',
-    step3Title: '3. Importez votre script ici',
-    step3Desc: 'Importez le fichier .md ou collez le texte.',
     btnViewTemplate: 'Aperçu',
     btnCopyMd: 'Copier .MD',
     btnDownloadMd: 'Télécharger .MD',
@@ -471,12 +443,6 @@ const UI_I18N = {
     noQuestionsToast: 'Não encontramos perguntas neste arquivo. Confira se ele segue o modelo de roteiro.',
     openedToast: 'Roteiro aberto. Perguntas:',
     updatedToast: 'Pergunta atualizada.',
-    partAInfo: 'Perfil, trajetória, histórias reais, competências, idiomas e pontos delicados.',
-    partBInfo: 'Texto completo da vaga, etapa, entrevistador e prova para cada requisito.',
-    partA: 'Parte A:',
-    partB: 'Parte B:',
-    step2Info1: 'O roteiro traz mensagem central, cinco perguntas para treinar primeiro, perguntas prováveis e frases úteis.',
-    step2Info2: 'A IA pode errar. Confirme que cada resposta é verdadeira.',
     wouldChange: 'Faria diferente:',
     selfScoreLabel: 'Autoavaliação:',
     noDebrief: 'Nenhum debriefing nesta vaga.',
@@ -503,12 +469,6 @@ const UI_I18N = {
     noQuestionsToast: 'We found no questions in this file. Check that it follows the script template.',
     openedToast: 'Script opened. Questions:',
     updatedToast: 'Question updated.',
-    partAInfo: 'Profile, career, real stories, skills, languages and sensitive topics.',
-    partBInfo: 'Full job posting, stage, interviewer and proof for each requirement.',
-    partA: 'Part A:',
-    partB: 'Part B:',
-    step2Info1: 'The script includes a core message, five questions to practice first, likely questions and useful phrases.',
-    step2Info2: 'AI can make mistakes. Check that every answer is true.',
     wouldChange: 'Would do differently:',
     selfScoreLabel: 'Self-rating:',
     noDebrief: 'No debriefing for this job yet.',
@@ -535,12 +495,6 @@ const UI_I18N = {
     noQuestionsToast: 'No encontramos preguntas en este archivo. Comprueba que siga la plantilla.',
     openedToast: 'Guion abierto. Preguntas:',
     updatedToast: 'Pregunta actualizada.',
-    partAInfo: 'Perfil, trayectoria, historias reales, competencias, idiomas y temas delicados.',
-    partBInfo: 'Texto completo del puesto, etapa, entrevistador y prueba para cada requisito.',
-    partA: 'Parte A:',
-    partB: 'Parte B:',
-    step2Info1: 'El guion incluye un mensaje central, cinco preguntas prioritarias, preguntas probables y frases útiles.',
-    step2Info2: 'La IA puede equivocarse. Confirma que cada respuesta sea verdadera.',
     wouldChange: 'Haría diferente:',
     selfScoreLabel: 'Autoevaluación:',
     noDebrief: 'Aún no hay debriefing para este puesto.',
@@ -567,12 +521,6 @@ const UI_I18N = {
     noQuestionsToast: 'Aucune question trouvée dans ce fichier. Vérifiez qu’il suit le modèle.',
     openedToast: 'Script ouvert. Questions :',
     updatedToast: 'Question mise à jour.',
-    partAInfo: 'Profil, parcours, expériences vécues, compétences, langues et sujets délicats.',
-    partBInfo: 'Annonce complète, étape, recruteur et preuve pour chaque exigence.',
-    partA: 'Partie A :',
-    partB: 'Partie B :',
-    step2Info1: 'Le script contient un message central, cinq questions prioritaires, les questions probables et des phrases utiles.',
-    step2Info2: 'L’IA peut se tromper. Vérifiez que chaque réponse est vraie.',
     wouldChange: 'À changer :',
     selfScoreLabel: 'Auto-évaluation :',
     noDebrief: 'Aucun débriefing pour cette candidature.',
@@ -733,6 +681,171 @@ const APP_I18N = {
   }
 };
 
+type Pair = [string, string];
+type Guide = {
+  setupIntro: string;
+  wip: Pair;
+  stage1Tag: string;
+  stage1Title: string;
+  stage1Intro: string;
+  stage1Steps: Pair[];
+  stage1Note: Pair;
+  stage2Tag: string;
+  stage2Title: string;
+  stage2Intro: string;
+  stage2Steps: Pair[];
+  stage2Note: Pair;
+  step3Title: string;
+  haveScript: string;
+  step3Desc: string;
+  toolTitle: string;
+  toolItems: Pair[];
+};
+
+// Guia da primeira página: processo em duas etapas e recursos da ferramenta.
+const GUIDE_I18N: Record<keyof typeof I18N, Guide> = {
+  pt: {
+    setupIntro: 'O PrepStudio ajuda você a treinar para entrevistas de emprego com um roteiro feito para cada vaga. O processo tem duas etapas: primeiro, você e sua IA preparam seu currículo; depois, montam o roteiro que você treina aqui.',
+    wip: ['Em desenvolvimento', 'Esta ferramenta ainda está sendo construída e vai receber ajustes ao longo do tempo.'],
+    stage1Tag: 'Etapa 1 · fora da ferramenta',
+    stage1Title: 'Prepare seu currículo com sua IA',
+    stage1Intro: 'Esta etapa é por sua conta, na IA que você preferir. Baixe o modelo abaixo para começar.',
+    stage1Steps: [
+      ['Dê contexto sobre você', 'Preencha a Parte A do modelo com sua história profissional e pessoal e envie para sua IA. Quanto mais ela souber, melhor será a ajuda.'],
+      ['Monte seu currículo completo', 'Peça para a IA organizar toda a sua trajetória em um único currículo. Ele será a base para todas as vagas.'],
+      ['Revise o currículo', 'Peça para ela destacar seus pontos fortes e listar os fracos, para você trabalhar neles.'],
+      ['Encontre as vagas certas', 'Com esse contexto, peça ajuda para achar as vagas que mais combinam com seu perfil.']
+    ],
+    stage1Note: ['Usa o Claude?', 'O Claude Code, disponível na versão paga, pode acessar o LinkedIn pelo seu navegador e ajudar nas candidaturas. Revise cada uma antes do envio: o LinkedIn restringe automações e pode limitar sua conta. Ainda não testamos esse uso no ChatGPT.'],
+    stage2Tag: 'Etapa 2 · para cada vaga',
+    stage2Title: 'Candidate-se e treine a entrevista',
+    stage2Intro: 'Repita estes passos a cada vaga. Para o roteiro, use o segundo modelo, logo abaixo.',
+    stage2Steps: [
+      ['Adapte o currículo e se candidate', 'Peça para a IA criar uma versão do currículo voltada para a vaga, só com informações verdadeiras. Depois, envie sua candidatura.'],
+      ['Marcou a entrevista? Junte os dados da vaga', 'Copie o link e o texto completo da vaga e preencha a Parte B do primeiro modelo.'],
+      ['Gere o roteiro', 'Baixe o modelo de roteiro e leve para o Claude Code ou sua IA, com o currículo e os dados da vaga. Peça para ela montar o roteiro em um arquivo .md.'],
+      ['Traga o roteiro para cá', 'Baixe o arquivo que a IA criou e envie em “Traga seu roteiro”, mais abaixo.'],
+      ['Leia e depois treine em voz alta', 'Leia as perguntas e respostas mais de uma vez para ganhar confiança. Depois, abra o modo de voz do Claude, no ícone de ondas ao lado do microfone, e peça para ele fazer o papel do recrutador.']
+    ],
+    stage2Note: ['Isso não é trapaça', 'Você está se preparando para mostrar o melhor de si. A IA pode errar, então confirme que cada resposta é verdadeira. Use o roteiro para treinar, não para ler durante a entrevista.'],
+    step3Title: 'Traga seu roteiro',
+    haveScript: 'Já tenho um roteiro',
+    step3Desc: 'Envie o arquivo .md que sua IA criou ou cole o texto.',
+    toolTitle: 'Conheça a ferramenta',
+    toolItems: [
+      ['Quatro idiomas', 'Português, inglês, espanhol e francês. Troque no canto superior direito.'],
+      ['Tema claro ou escuro', 'Use o botão ao lado do idioma.'],
+      ['Ajustes do treino', 'Com o roteiro aberto, o topo da tela traz cronômetro, rolagem automática, modo teleprompter, tamanho do texto, frases úteis e debriefing.'],
+      ['Por que usar os modelos', 'Eles orientam a IA a preencher tudo o que a ferramenta precisa. Sem eles, partes do roteiro podem não aparecer.']
+    ]
+  },
+  en: {
+    setupIntro: 'PrepStudio helps you practice for job interviews with a script made for each job. The process has two stages: first, you and your AI tool prepare your resume; then you create the script you practice here.',
+    wip: ['Work in progress', 'This tool is still being built and will keep changing over time.'],
+    stage1Tag: 'Stage 1 · outside this tool',
+    stage1Title: 'Prepare your resume with your AI tool',
+    stage1Intro: 'You do this stage on your own, in the AI tool you prefer. Download the template below to start. It is in Portuguese, and your AI tool can translate it.',
+    stage1Steps: [
+      ['Give it context about you', 'Fill in Part A of the template with your professional and personal story, then send it to your AI tool. The more it knows, the better it can help.'],
+      ['Build your full resume', 'Ask the AI to organize your whole career in one resume. It will be the base for every application.'],
+      ['Review the resume', 'Ask it to highlight your strengths and list your weaknesses, so you can work on them.'],
+      ['Find the right jobs', 'With this context, ask for help finding the jobs that best match your profile.']
+    ],
+    stage1Note: ['Do you use Claude?', 'Claude Code, available on the paid version, can access LinkedIn through your browser and help you apply. Review each application before it is sent: LinkedIn restricts automation and may limit your account. We have not tested this with ChatGPT yet.'],
+    stage2Tag: 'Stage 2 · for each job',
+    stage2Title: 'Apply and practice for the interview',
+    stage2Intro: 'Repeat these steps for each job. For the script, use the second template, just below. It is also in Portuguese.',
+    stage2Steps: [
+      ['Tailor your resume and apply', 'Ask the AI for a version of your resume aimed at the job, using only true information. Then send your application.'],
+      ['Got an interview? Gather the job details', 'Copy the link and the full text of the job posting, then fill in Part B of the first template.'],
+      ['Create the script', 'Download the script template and take it to Claude Code or your AI tool, with your resume and the job details. Ask it to write the script as an .md file.'],
+      ['Bring the script here', 'Download the file the AI created and upload it under “Bring your script”, further down.'],
+      ['Read it, then practice out loud', 'Read the questions and answers more than once to build confidence. Then open Claude’s voice mode, using the sound wave icon next to the microphone, and ask it to play the recruiter.']
+    ],
+    stage2Note: ['This is not cheating', 'You are preparing to show your best self. AI can make mistakes, so check that every answer is true. Use the script to practice, not to read from during the interview.'],
+    step3Title: 'Bring your script',
+    haveScript: 'I have a script',
+    step3Desc: 'Upload the .md file your AI tool created or paste the text.',
+    toolTitle: 'Get to know the tool',
+    toolItems: [
+      ['Four languages', 'Portuguese, English, Spanish and French. Change it in the top right corner.'],
+      ['Light or dark theme', 'Use the button next to the language.'],
+      ['Practice settings', 'With a script open, the top of the screen has a timer, automatic scrolling, teleprompter mode, text size, useful phrases and a debriefing form.'],
+      ['Why use the templates', 'They guide the AI to fill in everything the tool needs. Without them, parts of the script may not appear.']
+    ]
+  },
+  es: {
+    setupIntro: 'PrepStudio te ayuda a practicar para entrevistas de trabajo con un guion hecho para cada puesto. El proceso tiene dos etapas: primero, tú y tu IA preparan tu currículum; después, crean el guion que practicas aquí.',
+    wip: ['En desarrollo', 'Esta herramienta todavía está en construcción y recibirá ajustes con el tiempo.'],
+    stage1Tag: 'Etapa 1 · fuera de la herramienta',
+    stage1Title: 'Prepara tu currículum con tu IA',
+    stage1Intro: 'Esta etapa la haces por tu cuenta, en la IA que prefieras. Descarga la plantilla de abajo para empezar. Está en portugués y tu IA puede traducirla.',
+    stage1Steps: [
+      ['Dale contexto sobre ti', 'Completa la Parte A de la plantilla con tu historia profesional y personal y envíala a tu IA. Cuanto más sepa, mejor te ayudará.'],
+      ['Crea tu currículum completo', 'Pide a la IA que organice toda tu trayectoria en un solo currículum. Será la base para todos los puestos.'],
+      ['Revisa el currículum', 'Pídele que destaque tus puntos fuertes y enumere los débiles, para que trabajes en ellos.'],
+      ['Encuentra los puestos adecuados', 'Con ese contexto, pide ayuda para encontrar los puestos que mejor encajan con tu perfil.']
+    ],
+    stage1Note: ['¿Usas Claude?', 'Claude Code, disponible en la versión de pago, puede acceder a LinkedIn desde tu navegador y ayudarte a postularte. Revisa cada postulación antes de enviarla: LinkedIn restringe la automatización y puede limitar tu cuenta. Aún no hemos probado este uso en ChatGPT.'],
+    stage2Tag: 'Etapa 2 · para cada puesto',
+    stage2Title: 'Postúlate y practica la entrevista',
+    stage2Intro: 'Repite estos pasos con cada puesto. Para el guion, usa la segunda plantilla, justo abajo. También está en portugués.',
+    stage2Steps: [
+      ['Adapta el currículum y postúlate', 'Pide a la IA una versión del currículum orientada al puesto, solo con información verdadera. Después, envía tu postulación.'],
+      ['¿Tienes entrevista? Reúne los datos del puesto', 'Copia el enlace y el texto completo de la oferta y completa la Parte B de la primera plantilla.'],
+      ['Genera el guion', 'Descarga la plantilla del guion y llévala a Claude Code o a tu IA, con el currículum y los datos del puesto. Pídele que cree el guion en un archivo .md.'],
+      ['Trae el guion aquí', 'Descarga el archivo que creó la IA y súbelo en “Trae tu guion”, más abajo.'],
+      ['Léelo y luego practica en voz alta', 'Lee las preguntas y respuestas más de una vez para ganar confianza. Después, abre el modo de voz de Claude, con el icono de ondas junto al micrófono, y pídele que haga de reclutador.']
+    ],
+    stage2Note: ['Esto no es hacer trampa', 'Te estás preparando para mostrar lo mejor de ti. La IA puede equivocarse, así que confirma que cada respuesta sea verdadera. Usa el guion para practicar, no para leerlo durante la entrevista.'],
+    step3Title: 'Trae tu guion',
+    haveScript: 'Ya tengo un guion',
+    step3Desc: 'Sube el archivo .md que creó tu IA o pega el texto.',
+    toolTitle: 'Conoce la herramienta',
+    toolItems: [
+      ['Cuatro idiomas', 'Portugués, inglés, español y francés. Cámbialo en la esquina superior derecha.'],
+      ['Tema claro u oscuro', 'Usa el botón junto al idioma.'],
+      ['Ajustes de práctica', 'Con el guion abierto, la parte superior de la pantalla tiene cronómetro, desplazamiento automático, modo teleprompter, tamaño del texto, frases útiles y debriefing.'],
+      ['Por qué usar las plantillas', 'Guían a la IA para completar todo lo que la herramienta necesita. Sin ellas, algunas partes del guion pueden no aparecer.']
+    ]
+  },
+  fr: {
+    setupIntro: 'PrepStudio vous aide à vous entraîner aux entretiens d’embauche avec un script adapté à chaque poste. Le processus comporte deux étapes : d’abord, vous préparez votre CV avec votre IA ; ensuite, vous créez le script à travailler ici.',
+    wip: ['En développement', 'Cet outil est encore en construction et évoluera au fil du temps.'],
+    stage1Tag: 'Étape 1 · en dehors de l’outil',
+    stage1Title: 'Préparez votre CV avec votre IA',
+    stage1Intro: 'Vous réalisez cette étape de votre côté, avec l’IA de votre choix. Téléchargez le modèle ci-dessous pour commencer. Il est en portugais et votre IA peut le traduire.',
+    stage1Steps: [
+      ['Donnez du contexte sur vous', 'Remplissez la partie A du modèle avec votre parcours professionnel et personnel, puis envoyez-la à votre IA. Plus elle en sait, mieux elle vous aide.'],
+      ['Créez votre CV complet', 'Demandez à l’IA de réunir tout votre parcours dans un seul CV. Il servira de base à toutes vos candidatures.'],
+      ['Relisez le CV', 'Demandez-lui de mettre en avant vos points forts et de lister vos points faibles, pour que vous puissiez les travailler.'],
+      ['Trouvez les bons postes', 'Avec ce contexte, demandez-lui de vous aider à trouver les postes qui correspondent le mieux à votre profil.']
+    ],
+    stage1Note: ['Vous utilisez Claude ?', 'Claude Code, disponible avec la version payante, peut accéder à LinkedIn depuis votre navigateur et vous aider à postuler. Vérifiez chaque candidature avant l’envoi : LinkedIn restreint l’automatisation et peut limiter votre compte. Nous n’avons pas encore testé cet usage avec ChatGPT.'],
+    stage2Tag: 'Étape 2 · pour chaque poste',
+    stage2Title: 'Postulez et préparez l’entretien',
+    stage2Intro: 'Répétez ces étapes pour chaque poste. Pour le script, utilisez le second modèle, juste en dessous. Il est aussi en portugais.',
+    stage2Steps: [
+      ['Adaptez le CV et postulez', 'Demandez à l’IA une version du CV ciblée sur le poste, avec uniquement des informations vraies. Envoyez ensuite votre candidature.'],
+      ['Un entretien est prévu ? Réunissez les informations du poste', 'Copiez le lien et le texte complet de l’annonce, puis remplissez la partie B du premier modèle.'],
+      ['Générez le script', 'Téléchargez le modèle de script et donnez-le à Claude Code ou à votre IA, avec votre CV et les informations du poste. Demandez-lui de créer le script dans un fichier .md.'],
+      ['Importez le script ici', 'Téléchargez le fichier créé par l’IA et importez-le dans « Importez votre script », plus bas.'],
+      ['Lisez, puis entraînez-vous à voix haute', 'Lisez les questions et les réponses plusieurs fois pour gagner en confiance. Ouvrez ensuite le mode vocal de Claude, avec l’icône d’ondes à côté du micro, et demandez-lui de jouer le recruteur.']
+    ],
+    stage2Note: ['Ce n’est pas de la triche', 'Vous vous préparez à montrer le meilleur de vous-même. L’IA peut se tromper : vérifiez que chaque réponse est vraie. Utilisez le script pour vous entraîner, pas pour le lire pendant l’entretien.'],
+    step3Title: 'Importez votre script',
+    haveScript: 'J’ai déjà un script',
+    step3Desc: 'Importez le fichier .md créé par votre IA ou collez le texte.',
+    toolTitle: 'Découvrez l’outil',
+    toolItems: [
+      ['Quatre langues', 'Portugais, anglais, espagnol et français. Changez de langue en haut à droite.'],
+      ['Thème clair ou sombre', 'Utilisez le bouton à côté de la langue.'],
+      ['Réglages de l’entraînement', 'Quand un script est ouvert, le haut de l’écran propose un chronomètre, le défilement automatique, le mode téléprompteur, la taille du texte, des phrases utiles et un débriefing.'],
+      ['Pourquoi utiliser les modèles', 'Ils guident l’IA pour fournir tout ce dont l’outil a besoin. Sans eux, des parties du script peuvent manquer.']
+    ]
+  }
+};
+
 export type Lang = keyof typeof I18N;
 
-export const texts = (lang: Lang) => ({ ...I18N[lang], ...DEBRIEF_I18N[lang], ...UI_I18N[lang], ...APP_I18N[lang] });
+export const texts = (lang: Lang) => ({ ...I18N[lang], ...DEBRIEF_I18N[lang], ...UI_I18N[lang], ...APP_I18N[lang], ...GUIDE_I18N[lang] });

@@ -4,13 +4,21 @@ Ferramenta de treino para entrevistas. Você importa um roteiro em Markdown e pr
 
 *Interview practice tool: import a Markdown script and rehearse with a timer, a teleprompter and a debriefing form. The interface is available in Portuguese, English, Spanish and French.*
 
+> Projeto em desenvolvimento. A ferramenta vai receber ajustes ao longo do tempo.
+
 ## Como usar
 
-1. Preencha o modelo de coleta com seu perfil e a vaga.
-2. Leve as respostas, o currículo e o modelo de roteiro para a IA que preferir.
-3. Confira se cada resposta é verdadeira e importe o arquivo `.md`.
+**Etapa 1, fora da ferramenta:** baixe o modelo de coleta e use na IA que preferir para dar contexto sobre você, montar o currículo completo, revisá-lo e encontrar vagas.
 
-Os dois modelos e um exemplo fictício estão no próprio app. Use-o para treinar, não para ler respostas durante a entrevista.
+**Etapa 2, para cada vaga:**
+
+1. Adapte o currículo à vaga e se candidate.
+2. Com a entrevista marcada, reúna o link e o texto completo da vaga.
+3. Leve o modelo de roteiro, o currículo e os dados da vaga para sua IA e peça o roteiro em `.md`.
+4. Confira se cada resposta é verdadeira e importe o arquivo.
+5. Leia o roteiro mais de uma vez e treine em voz alta.
+
+Os dois modelos, um exemplo fictício e o guia completo estão na primeira página do app. Use-o para treinar, não para ler respostas durante a entrevista.
 
 ## Privacidade
 
