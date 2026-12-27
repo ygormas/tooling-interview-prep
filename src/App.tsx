@@ -8,7 +8,6 @@ import {
   AlertTriangle,
   LifeBuoy,
   Upload,
-  FileText,
   Copy,
   Download,
   Check,
@@ -19,7 +18,6 @@ import {
   Globe,
   Edit3,
   Eye,
-  Sparkles,
   CheckCircle2,
   X,
   Briefcase,
@@ -37,6 +35,7 @@ import {
   MessageSquareQuote
 } from 'lucide-react';
 import Modal from './Modal';
+import Stage from './Stage';
 import { texts, type Lang } from './i18n';
 import {
   MAX_MD_CHARS,
@@ -577,6 +576,31 @@ export default function App() {
   }, [timerSec, targetSeconds, t, darkMode]);
 
   // Seletor compacto reutilizável de Idioma + Tema Claro/Escuro
+  const renderTemplateButtons = (kind: 'coleta' | 'roteiro', file: string, content: string) => {
+    const secondary = `px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
+      darkMode ? 'bg-[#131c33] border-slate-700 hover:bg-slate-800 text-slate-200' : 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-800'
+    }`;
+    return (
+      <>
+        <button
+          onClick={() => downloadMarkdownFile(file, content)}
+          className="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white transition"
+        >
+          <Download className="w-3.5 h-3.5" />
+          <span>{t.btnDownloadMd}</span>
+        </button>
+        <button onClick={() => setPreviewDocModal(kind)} className={secondary}>
+          <Eye className="w-3.5 h-3.5" />
+          <span>{t.btnViewTemplate}</span>
+        </button>
+        <button onClick={() => copyTextToClipboard(content)} className={secondary}>
+          <Copy className="w-3.5 h-3.5" />
+          <span>{t.btnCopyMd}</span>
+        </button>
+      </>
+    );
+  };
+
   const renderUtilityControls = () => (
     <div className="flex items-center gap-1.5">
       {/* Seletor de Idioma (PT, EN, ES, FR) */}
@@ -725,7 +749,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
               {jobsList.length > 0 && (
                 <button
                   onClick={() => setScreen('history')}
@@ -765,138 +789,47 @@ export default function App() {
               <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                 {t.setupBadge}
               </span>
-              <button
-                onClick={() => applyMarkdownRoadmap(DEMO_SCRIPT_MD)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                <span>{t.btnLoadDemo}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="#roteiro"
+                  className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${
+                    darkMode ? 'border-slate-700 bg-[#131c33] hover:bg-slate-800 text-slate-200' : 'border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800'
+                  }`}
+                >
+                  {t.haveScript}
+                </a>
+                <button
+                  onClick={() => applyMarkdownRoadmap(DEMO_SCRIPT_MD)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
+                >
+                  <Play className="w-4 h-4 fill-current" />
+                  <span>{t.btnLoadDemo}</span>
+                </button>
+              </div>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold">{t.setupTitle}</h2>
             <p className={`text-sm sm:text-base leading-relaxed max-w-4xl ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
               {t.setupIntro}
             </p>
+            <p className={`rounded-xl border p-3 text-sm ${darkMode ? 'border-amber-500/40 bg-amber-500/10 text-amber-100' : 'border-amber-300 bg-amber-50 text-amber-950'}`}>
+              <strong>{t.wip[0]}.</strong> {t.wip[1]}
+            </p>
           </div>
 
-          {/* Passos 1 e 2: Templates .MD para Trabalho com IA */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card Etapa 1: modelo-coleta-mentorado.md */}
-            <div
-              className={`rounded-3xl border p-6 flex flex-col justify-between gap-5 ${
-                darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                    modelo-coleta-mentorado.md
-                  </span>
-                  <FileText className="w-5 h-5 text-indigo-400" />
-                </div>
-                <h3 className="text-lg font-bold">{t.step1Title}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                  {t.step1Desc}
-                </p>
-                <ul className={`text-xs space-y-1 pl-4 list-disc ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                  <li><strong>{t.partA}</strong> {t.partAInfo}</li>
-                  <li><strong>{t.partB}</strong> {t.partBInfo}</li>
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/60">
-                <button
-                  onClick={() => setPreviewDocModal('coleta')}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
-                    darkMode
-                      ? 'bg-[#131c33] border-slate-700 hover:bg-slate-800 text-slate-200'
-                      : 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-800'
-                  }`}
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{t.btnViewTemplate}</span>
-                </button>
-                <button
-                  onClick={() => copyTextToClipboard(TEMPLATE_COLETA_MD)}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
-                    darkMode
-                      ? 'bg-[#131c33] border-slate-700 hover:bg-slate-800 text-slate-200'
-                      : 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-800'
-                  }`}
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{t.btnCopyMd}</span>
-                </button>
-                <button
-                  onClick={() => downloadMarkdownFile('modelo-coleta-mentorado.md', TEMPLATE_COLETA_MD)}
-                  className="ml-auto px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-500 text-white transition"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{t.btnDownloadMd}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Card Etapa 2: modelo-roteiro-entrevista.md */}
-            <div
-              className={`rounded-3xl border p-6 flex flex-col justify-between gap-5 ${
-                darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-              }`}
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                    modelo-roteiro-entrevista.md
-                  </span>
-                  <Sparkles className="w-5 h-5 text-amber-400" />
-                </div>
-                <h3 className="text-lg font-bold">{t.step2Title}</h3>
-                <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                  {t.step2Desc}
-                </p>
-                <ul className={`text-xs space-y-1 pl-4 list-disc ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                  <li>{t.step2Info1}</li>
-                  <li>{t.step2Info2}</li>
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/60">
-                <button
-                  onClick={() => setPreviewDocModal('roteiro')}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
-                    darkMode
-                      ? 'bg-[#131c33] border-slate-700 hover:bg-slate-800 text-slate-200'
-                      : 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-800'
-                  }`}
-                >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{t.btnViewTemplate}</span>
-                </button>
-                <button
-                  onClick={() => copyTextToClipboard(TEMPLATE_ROTEIRO_MD)}
-                  className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${
-                    darkMode
-                      ? 'bg-[#131c33] border-slate-700 hover:bg-slate-800 text-slate-200'
-                      : 'bg-slate-100 border-slate-300 hover:bg-slate-200 text-slate-800'
-                  }`}
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{t.btnCopyMd}</span>
-                </button>
-                <button
-                  onClick={() => downloadMarkdownFile('modelo-roteiro-entrevista.md', TEMPLATE_ROTEIRO_MD)}
-                  className="ml-auto px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white transition"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>{t.btnDownloadMd}</span>
-                </button>
-              </div>
-            </div>
+          {/* Etapas do processo, cada uma com seu modelo */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <Stage dark={darkMode} tone="indigo" tag={t.stage1Tag} title={t.stage1Title} intro={t.stage1Intro} steps={t.stage1Steps} note={t.stage1Note} file="modelo-coleta-mentorado.md">
+              {renderTemplateButtons('coleta', 'modelo-coleta-mentorado.md', TEMPLATE_COLETA_MD)}
+            </Stage>
+            <Stage dark={darkMode} tone="amber" tag={t.stage2Tag} title={t.stage2Title} intro={t.stage2Intro} steps={t.stage2Steps} note={t.stage2Note} file="modelo-roteiro-entrevista.md">
+              {renderTemplateButtons('roteiro', 'modelo-roteiro-entrevista.md', TEMPLATE_ROTEIRO_MD)}
+            </Stage>
           </div>
 
-          {/* Passo 3: Upload ou Colagem do Roteiro Gerado (.MD) */}
+          {/* Upload ou colagem do roteiro gerado (.md) */}
           <div
-            className={`rounded-3xl border p-6 sm:p-8 space-y-5 ${
+            id="roteiro"
+            className={`scroll-mt-32 rounded-3xl border p-6 sm:p-8 space-y-5 ${
               darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
             }`}
           >
@@ -1004,6 +937,19 @@ export default function App() {
               </div>
             )}
           </div>
+          {/* Recursos da ferramenta */}
+          <section aria-label={t.toolTitle} className={`rounded-3xl border p-6 sm:p-8 ${darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+            <h3 className="text-lg font-bold">{t.toolTitle}</h3>
+            <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+              {t.toolItems.map(([name, body]) => (
+                <div key={name}>
+                  <dt className="text-sm font-bold">{name}</dt>
+                  <dd className={`mt-1 text-sm leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm ${panel}`}>
             <p className="max-w-3xl">{t.privacy}</p>
             <button onClick={() => setConfirmAction({ kind: 'wipe' })} className="rounded-xl border border-rose-500 px-3 py-2 text-xs font-bold text-rose-500">
@@ -1350,6 +1296,19 @@ export default function App() {
               })}
             </div>
           </section>
+          {/* Recursos da ferramenta */}
+          <section aria-label={t.toolTitle} className={`rounded-3xl border p-6 sm:p-8 ${darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+            <h3 className="text-lg font-bold">{t.toolTitle}</h3>
+            <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+              {t.toolItems.map(([name, body]) => (
+                <div key={name}>
+                  <dt className="text-sm font-bold">{name}</dt>
+                  <dd className={`mt-1 text-sm leading-relaxed ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm ${panel}`}>
             <p className="max-w-3xl">{t.privacy}</p>
             <button onClick={() => setConfirmAction({ kind: 'wipe' })} className="rounded-xl border border-rose-500 px-3 py-2 text-xs font-bold text-rose-500">
