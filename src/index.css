@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Fora das camadas do Tailwind, para valer também onde há outline-none. */
+:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 2px;
+}
+
+button:not(:disabled) { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

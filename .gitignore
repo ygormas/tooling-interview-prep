@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env*
+*.local
+.DS_Store
+# Roteiros e fichas reais nunca entram no repositório
+roteiro-*.md
+debriefing-*.md
+coleta-*.md
+private/
