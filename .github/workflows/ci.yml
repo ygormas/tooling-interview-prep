@@ -47,6 +47,21 @@ jobs:
       - run: npm run check
       - run: npm audit --audit-level=high
 
+  # Fluxos principais no navegador, sobre o site gerado e com os cabeçalhos da publicação.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+
   secrets:
     runs-on: ubuntu-latest
     steps:
@@ -79,14 +94,14 @@ jobs:
   # Reúne as demais: é a única checagem a exigir no ruleset da main.
   ci:
     if: always()
-    needs: [title, build, secrets, semgrep]
+    needs: [title, build, e2e, secrets, semgrep]
     runs-on: ubuntu-latest
     steps:
       - name: Exigir sucesso de todas as verificações
         env:
           EVENT: ${{ github.event_name }}
           TITLE: ${{ needs.title.result }}
-          OTHERS: ${{ needs.build.result }} ${{ needs.secrets.result }} ${{ needs.semgrep.result }}
+          OTHERS: ${{ needs.build.result }} ${{ needs.e2e.result }} ${{ needs.secrets.result }} ${{ needs.semgrep.result }}
         run: |
-          test "$OTHERS" = "success success success"
+          test "$OTHERS" = "success success success success"
           if [ "$EVENT" = pull_request ]; then test "$TITLE" = success; fi

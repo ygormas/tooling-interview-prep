@@ -17,5 +17,5 @@ const headers = Object.fromEntries(
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   preview: { headers, host: '127.0.0.1', port: 5199, strictPort: true },
-  test: { environment: 'node' }
+  test: { environment: 'node', include: ['{src,tests}/**/*.test.ts'] }
 });
