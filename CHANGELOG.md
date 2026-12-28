@@ -5,6 +5,8 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não publicado]
 
+## [0.2.0] - 2026-12-28
+
 ### Adicionado
 
 - Botão para baixar a cópia dos dados que o app não conseguiu ler.
