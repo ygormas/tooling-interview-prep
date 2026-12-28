@@ -167,6 +167,28 @@ O que você teme que perguntem? Por exemplo: períodos sem trabalho, empregos cu
 - Qual foi o retorno?
 - O que muda no currículo, no roteiro ou no plano de estudo?`;
 
+// Títulos e rótulos que o importador reconhece, na ordem do modelo: PT, EN, ES, FR.
+export const ROTEIRO_TERMS = [
+  ['Roteiro de entrevista', 'Interview script', 'Guion de entrevista', "Script d'entretien"],
+  ['A vaga', 'The role', 'El puesto', 'Le poste'],
+  ['Cargo', 'Role', 'Puesto', 'Poste'],
+  ['Quando', 'When', 'Fecha', 'Quand'],
+  ['Formato', 'Format', 'Formato', 'Format'],
+  ['O que a vaga pede, em uma frase', 'What the role asks for, in one sentence', 'Lo que pide el puesto, en una frase', 'Ce que demande le poste, en une phrase'],
+  ['As três exigências principais', 'The three main requirements', 'Las tres exigencias principales', 'Les trois exigences principales'],
+  ['Tempo de resposta', 'Response time', 'Tiempo de respuesta', 'Temps de réponse'],
+  ['O que o recrutador deve lembrar', 'What the recruiter should remember', 'Lo que el reclutador debe recordar', 'Ce que le recruteur doit retenir'],
+  ['Prova', 'Proof', 'Prueba', 'Preuve'],
+  ['Treine estas cinco primeiro', 'Practice these five first', 'Practica estas cinco primero', "Entraînez-vous d'abord sur ces cinq questions"],
+  ['Perguntas prováveis', 'Likely questions', 'Preguntas probables', 'Questions probables'],
+  ['Atenção', 'Watch out', 'Atención', 'Attention'],
+  ['Se perguntarem mais', 'If they ask more', 'Si preguntan más', "S'ils demandent plus"],
+  ['Perguntas para o recrutador', 'Questions for the recruiter', 'Preguntas para el reclutador', 'Questions pour le recruteur'],
+  ['Frases úteis', 'Useful phrases', 'Frases útiles', 'Phrases utiles'],
+  ['Erros a evitar', 'Mistakes to avoid', 'Errores a evitar', 'Erreurs à éviter'],
+  ['Antes da entrevista', 'Before the interview', 'Antes de la entrevista', "Avant l'entretien"]
+] as const;
+
 export const TEMPLATE_ROTEIRO_MD = `# Modelo: roteiro de entrevista gerado por IA
 
 **Como usar:** abra uma conversa nova com a IA, anexe o currículo e as Partes A e B do \`modelo-coleta-mentorado.md\` já preenchidas, e cole tudo o que está abaixo da linha.
@@ -216,7 +238,12 @@ Nos títulos das perguntas, escreva um único número, em segundos, entre parên
 
 ### Formato da entrega
 
-Entregue o roteiro exatamente nesta estrutura:
+Entregue o roteiro exatamente nesta estrutura. Se a entrevista for em inglês, espanhol ou francês, troque os títulos e rótulos pelos desta tabela, sem variar:
+
+| Português | Inglês | Espanhol | Francês |
+|---|---|---|---|
+${ROTEIRO_TERMS.map(r => `| ${r.join(' | ')} |`).join('\n')}
+
 
 \`\`\`markdown
 # Roteiro de entrevista: [entrevistador], [empresa]

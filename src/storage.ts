@@ -34,18 +34,35 @@ export function parseStore(raw: string): Store {
   };
 }
 
-export function loadStore(): { store: Store; damaged: boolean } {
+// Conteúdo salvo que não deu para ler, e se a cópia dele foi mesmo gravada.
+export type Damaged = { raw: string; backedUp: boolean };
+
+export function readBackup(): string | null {
+  try {
+    return localStorage.getItem(BACKUP_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function backUp(raw: string): boolean {
+  try {
+    // Uma cópia anterior diferente não é apagada: a tela oferece baixar o conteúdo novo.
+    if (localStorage.getItem(BACKUP_KEY) === null) localStorage.setItem(BACKUP_KEY, raw);
+    return localStorage.getItem(BACKUP_KEY) === raw;
+  } catch {
+    return false;
+  }
+}
+
+export function loadStore(): { store: Store; damaged: Damaged | null } {
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return { store: emptyStore(), damaged: false };
-    return { store: parseStore(raw), damaged: false };
+    if (!raw) return { store: emptyStore(), damaged: null };
+    return { store: parseStore(raw), damaged: null };
   } catch {
-    // Guarda o conteúdo que não deu para ler, em vez de sobrescrever.
-    try {
-      if (raw) localStorage.setItem(BACKUP_KEY, raw);
-    } catch { /* sem espaço ou sem acesso: o aviso na tela cobre este caso */ }
-    return { store: emptyStore(), damaged: Boolean(raw) };
+    return { store: emptyStore(), damaged: raw ? { raw, backedUp: backUp(raw) } : null };
   }
 }
 

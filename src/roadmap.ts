@@ -49,6 +49,12 @@ export type SectionKind =
 export type ImportReport = { missing: SectionKind[]; ignored: string[] };
 
 export const MAX_MD_CHARS = 1_000_000;
+// Vale só na importação. O que já foi salvo volta inteiro, sem corte.
+export const MAX_ITEMS = 500;
+
+export const exceedsLimits = (r: Roadmap) =>
+  [r.questions, r.topThreeReqs, r.questionsToAsk, r.rescuePhrases, r.avoidTable, r.checklist].some(l => l.length > MAX_ITEMS)
+  || r.questions.some(q => q.paragraphs.length > MAX_ITEMS);
 
 export function createEmptyDebrief(): Debrief {
   return {
@@ -86,14 +92,14 @@ const EMPTY: Omit<Roadmap, 'questions'> = {
 // A ordem importa: "Perguntas para o recrutador" precisa ser testada antes de "Perguntas".
 const SECTION_PATTERNS: [SectionKind, RegExp][] = [
   ['ask', /(perguntas|quest(?:ions|ões)|preguntas).*(recrutador|entrevistador|recruiter|interviewer|reclutador|recruteur|for (?:her|him|them)|to ask|para (?:ela|ele|fazer|hacer)|à poser)/i],
-  ['core', /(lembrar|remember|one thing|recordar|retenir)/i],
+  ['core', /(lembrar|remember|one thing|recordar|retenir|se souvenir)/i],
   ['time', /(tempo de resposta|response time|answer time|pacing|tiempo de respuesta|temps de réponse)/i],
-  ['top5', /(estas cinco|these five|cinco primeir|top ?5|cinq)/i],
+  ['top5', /(estas cinco|these five|cinco primer|cinco primeir|top ?5|cinq)/i],
   ['questions', /(prováve|provave|possíve|likely|probable)/i],
   ['phrases', /(frases|phrases)/i],
   ['avoid', /(evitar|avoid|éviter)/i],
   ['checklist', /(antes d|before the|checklist|avant l)/i],
-  ['role', /^(?:a vaga|the role|the job|role|job|el puesto|le poste)\b/i]
+  ['role', /^(?:a vaga|the role|the job|the position|role|job|el puesto|la vacante|la oferta|le poste|l[’']offre)\b/i]
 ];
 
 export function classifySection(header: string): SectionKind | null {
@@ -122,23 +128,40 @@ const isTableRule = (line: string) => /^\|[\s:|-]+\|?$/.test(line);
 const norm = (s: string) =>
   splitTitleAndTime(s, 0).title.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').trim();
 
-const WATCH_RE = /^\*\*(?:Atenção|Atencao|Watch out|Caution|Atención|Attention)\s*:?\s*\*\*\s*:?\s*/i;
-const FOLLOW_RE = /^\*\*(?:Se perguntarem mais|If they ask more|If she asks more|Follow-up|Si preguntan más|S[’']ils demandent plus)\s*:?\s*\*\*\s*:?\s*/i;
+const WATCH_RE = /^\*\*(?:Atenção|Atencao|Watch out|Caution|Atención|Attention|Cuidado|Ojo)\s*:?\s*\*\*\s*:?\s*/i;
+const FOLLOW_RE = /^\*\*(?:Se perguntarem mais|If they ask more|If she asks more|Follow-up|Si (?:te )?preguntan más|S[’']ils (?:en )?demandent plus|Si on vous (?:en )?demande plus)\s*:?\s*\*\*\s*:?\s*/i;
 
+const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+const META: [RegExp, 'role' | 'when' | 'format' | 'summaryOneLine' | 'topThreeReqs'][] = [
+  [/^(?:cargo|vaga|role|position|job|puesto|poste)$/, 'role'],
+  [/^(?:quando|when|date|data|fecha|cuando|quand)$/, 'when'],
+  [/^(?:formato?|stage|etapa|etape)$/, 'format'],
+  [/^(?:o que a vaga pede|summary|resum|what the (?:role|job|position) |(?:lo )?que pide|ce que .*(?:demande|recherche))/, 'summaryOneLine'],
+  [/(?:exigenc|requisit|requerimient|requirement)/, 'topThreeReqs']
+];
+
+// Uma linha "**Rótulo:** valor". Devolve o rótulo quando não o reconhece, para o relatório avisar.
 function readMeta(line: string, out: Omit<Roadmap, 'questions'>) {
   const m = line.match(/^\s*(?:[-*]\s+)?\*\*([^*]+?)\s*:?\s*\*\*\s*:?\s*(.+)$/);
-  if (!m) return false;
-  const label = m[1].toLowerCase();
+  if (!m) return { read: false };
+  const label = m[1].trim();
   const value = strip(m[2]);
-  if (/^(cargo|role|position|puesto|poste)$/.test(label)) out.role = value;
-  else if (/^(quando|when|date|data|cuándo|quand)$/.test(label)) out.when = value;
-  else if (/^(formato?|stage|etapa)$/.test(label)) out.format = value;
-  else if (/^(o que a vaga pede|summary|what the (?:role|job) asks)/.test(label)) out.summaryOneLine = value;
-  else if (/^(as três exigências|top three|three main|main requirements)/.test(label)) {
-    out.topThreeReqs = value.split(/,|;/).map(r => r.trim()).filter(Boolean);
-  } else return false;
-  return true;
+  const key = META.find(([re]) => re.test(plain(label)))?.[1];
+  if (!key) return { read: false, unknown: label };
+  if (key === 'topThreeReqs') out.topThreeReqs = value.split(/,|;/).map(r => r.trim()).filter(Boolean);
+  else out[key] = value;
+  return { read: true };
 }
+
+// Barra invertida no fim da linha é a quebra de linha do Markdown. Em número par, são barras do próprio texto.
+function lineEnd(line: string) {
+  const bars = line.match(/\\+$/)?.[0].length ?? 0;
+  return { text: line.slice(0, line.length - bars) + '\\'.repeat(bars >> 1), hard: bars % 2 === 1 };
+}
+
+const joinLines = (lines: { text: string; hard: boolean }[]) =>
+  lines.map((l, i) => l.text + (i === lines.length - 1 ? '' : l.hard ? '\n' : ' ')).join('');
 
 type Draft = { title: string; targetSec: number; lines: string[] };
 
@@ -147,27 +170,43 @@ function buildQuestion(d: Draft): Omit<Question, 'id' | 'number' | 'top5Rank'> |
   const spoken: string[] = [];
   const notes: string[] = [];
   const follow: string[] = [];
-  let quote: string[] = [];
+  let quote: { text: string; hard: boolean }[] = [];
   // Linhas seguidas continuam o último bloco. Uma linha em branco o encerra.
   let target: string[] | null = null;
+  // A linha anterior terminou com barra invertida: esta é texto, mesmo que pareça marcação.
+  let hard = false;
+  const note = (list: string[], raw: string) => {
+    const end = lineEnd(raw);
+    list.push(strip(end.text));
+    target = list;
+    hard = end.hard;
+  };
 
   const flush = () => {
-    if (quote.length) spoken.push(quote.join(' '));
+    if (quote.length) spoken.push(joinLines(quote));
     quote = [];
   };
 
   d.lines.forEach(line => {
     const t = line.trim();
+    if (hard && target) {
+      const end = lineEnd(t);
+      target[target.length - 1] += `\n${strip(end.text)}`;
+      hard = end.hard;
+      return;
+    }
     if (!t) { flush(); target = null; return; }
     if (t.startsWith('>')) {
       target = null;
-      const q = strip(t.replace(/^>\s?/, ''));
-      if (q) quote.push(q); else flush();
+      const end = lineEnd(t.replace(/^>\s?/, ''));
+      const text = strip(end.text);
+      // Dois espaços no fim também são quebra de linha no Markdown.
+      if (text) quote.push({ text, hard: end.hard || / {2,}$/.test(line) }); else flush();
       return;
     }
     flush();
-    if (WATCH_RE.test(t)) { notes.push(strip(t.replace(WATCH_RE, ''))); target = notes; return; }
-    if (FOLLOW_RE.test(t)) { follow.push(strip(t.replace(FOLLOW_RE, ''))); target = follow; return; }
+    if (WATCH_RE.test(t)) { note(notes, t.replace(WATCH_RE, '')); return; }
+    if (FOLLOW_RE.test(t)) { note(follow, t.replace(FOLLOW_RE, '')); return; }
     if (t.startsWith('|')) {
       if (!isTableRule(t)) notes.push(strip(tableCells(t).join(': ')));
       return;
@@ -191,8 +230,12 @@ function buildQuestion(d: Draft): Omit<Question, 'id' | 'number' | 'top5Rank'> |
 
 function readQuestions(body: string, defaultSec: number) {
   const drafts: Draft[] = [];
+  let hard = false;
   body.split('\n').forEach(line => {
     const t = line.trim();
+    const continues = hard;
+    hard = drafts.length > 0 && lineEnd(t).hard;
+    if (continues) { drafts[drafts.length - 1].lines.push(line); return; }
     const heading = t.match(/^###+\s+(.+)$/);
     // Linha só em negrito, dentro de uma pergunta, abre uma pergunta de continuação.
     const sub = drafts.length && !WATCH_RE.test(t) && !FOLLOW_RE.test(t) ? t.match(/^\*\*([^*]+)\*\*$/) : null;
@@ -232,7 +275,7 @@ export function parseRoadmap(rawMd: string): { roadmap: Roadmap; report: ImportR
   const all = /^##\s/.test(preamble) ? [preamble, ...sections] : sections;
   if (all !== sections || preamble) {
     const read = preamble.split('\n').map(l => readMeta(l, base));
-    if (read.some(Boolean)) found.add('role');
+    if (read.some(r => r.read)) found.add('role');
   }
 
   const parsed = all.map(sec => {
@@ -252,7 +295,10 @@ export function parseRoadmap(rawMd: string): { roadmap: Roadmap; report: ImportR
     found.add(kind);
     const items = lines.map(l => l.trim()).filter(Boolean);
 
-    if (kind === 'role') items.forEach(l => readMeta(l, base));
+    if (kind === 'role') items.forEach(l => {
+      const { unknown } = readMeta(l, base);
+      if (unknown) ignored.push(unknown);
+    });
     if (kind === 'core') {
       const quotes = items.filter(l => l.startsWith('>')).map(l => strip(l.replace(/^>\s*/, '')).replace(/^["“]|["”]$/g, ''));
       const proof = items.find(l => /^\*\*(?:Prova|Proof|Prueba|Preuve)/i.test(l));
@@ -334,8 +380,8 @@ export function parseRoadmap(rawMd: string): { roadmap: Roadmap; report: ImportR
 // --- Validação do que volta do armazenamento -------------------------------
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const str = (v: unknown, fallback = '') => (typeof v === 'string' ? v.slice(0, 50_000) : fallback);
-const arr = (v: unknown) => (Array.isArray(v) ? v.slice(0, 500) : []);
+const str = (v: unknown, fallback = '') => (typeof v === 'string' ? v : fallback);
+const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 const strs = (v: unknown) => arr(v).filter((x): x is string => typeof x === 'string');
 
 export function sanitizeRoadmap(v: unknown): Roadmap | null {
@@ -433,6 +479,10 @@ ${d.feedbackDetails ? `\n> ${d.feedbackDetails.replace(/\n/g, '\n> ')}` : ''}
 `;
 }
 
+// Cada quebra de linha vira "\\" no fim da linha, para a importação devolver o mesmo texto.
+const mdLines = (text: string, prefix: string) =>
+  text.split('\n').map(l => l.trim().replace(/\\+$/, b => b + b)).join(`\\\n${prefix}`);
+
 export function serializeRoadmapToMarkdown(data: Roadmap) {
   let out = `# Roteiro de entrevista: ${data.interviewer}, ${data.company} (${data.version})\n\n`;
   out += `## 1. A vaga\n\n`;
@@ -462,12 +512,12 @@ export function serializeRoadmapToMarkdown(data: Roadmap) {
   data.questions.forEach(q => {
     out += `### ${q.title} (${q.targetSec}s)\n\n`;
     q.paragraphs.forEach((p, idx) => {
-      out += `> ${p}\n`;
+      out += `> ${mdLines(p, '> ')}\n`;
       if (idx < q.paragraphs.length - 1) out += `>\n`;
     });
     out += `\n`;
-    if (q.watchOut) out += `**Atenção:** ${q.watchOut}\n\n`;
-    if (q.followUp) out += `**Se perguntarem mais:** ${q.followUp}\n\n`;
+    if (q.watchOut) out += `**Atenção:** ${mdLines(q.watchOut, '  ')}\n\n`;
+    if (q.followUp) out += `**Se perguntarem mais:** ${mdLines(q.followUp, '  ')}\n\n`;
   });
 
   if (data.questionsToAsk?.length) {

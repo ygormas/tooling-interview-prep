@@ -38,7 +38,7 @@ npm run dev
 npm run check
 ```
 
-`npm run check` confere os tipos, roda os testes e gera o site em `dist/`.
+`npm run check` roda o lint, confere os tipos, roda os testes e gera o site em `dist/`.
 
 | Arquivo | Função |
 |---|---|
