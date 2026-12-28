@@ -158,12 +158,15 @@ export default function App() {
     persistJob(activeJobId, roadmap, next);
   };
 
-  // Só preferências e vaga ativa. O conteúdo é gravado por persistJob.
+  // Só preferências e vaga ativa. O conteúdo é gravado por persistJob, por isso jobsList fica fora das dependências:
+  // com ela, cada edição gravaria duas vezes.
+  // oxlint-disable react/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     if (jobsList.length) save(jobsList, activeJobId);
   }, [lang, darkMode, activeJobId]);
+  // oxlint-enable react/set-state-in-effect, react-hooks/exhaustive-deps
 
   // Outra aba mudou os dados: acompanha, para uma aba não apagar o trabalho da outra.
   useEffect(() => {
@@ -911,6 +914,8 @@ export default function App() {
             </div>
 
             {importMethod === 'upload' ? (
+              // Arrastar é um atalho: o campo de arquivo dentro do rótulo funciona pelo teclado.
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
               <label
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -1853,13 +1858,13 @@ export default function App() {
             {sidebarTab === 'ask' ? (
               <div className="space-y-2 pt-1">
                 {roadmap.questionsToAsk.map((qAsk, i) => (
-                  <div
+                  <button
                     key={i}
                     onClick={() => {
                       setViewLayout('prompter');
                       setCenterMode('ask');
                     }}
-                    className={`p-3 rounded-xl border text-xs cursor-pointer transition ${
+                    className={`block w-full p-3 text-left rounded-xl border text-xs transition ${
                       darkMode
                         ? 'bg-[#10172a] border-slate-800 hover:border-indigo-500 text-slate-200'
                         : 'bg-slate-50 border-slate-200 hover:border-indigo-400 text-slate-800'
@@ -1867,7 +1872,7 @@ export default function App() {
                   >
                     <span className="font-bold text-indigo-400 mr-1.5">#{i + 1}</span>
                     {qAsk}
-                  </div>
+                  </button>
                 ))}
               </div>
             ) : sidebarTab === 'rescue' ? (

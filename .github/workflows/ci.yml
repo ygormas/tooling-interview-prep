@@ -15,7 +15,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Título do PR em Conventional Commits, até 72 caracteres
+      - name: Título do PR em Conventional Commits, dentro dos limites
         env:
           LC_ALL: C.UTF-8
           TITLE: ${{ github.event.pull_request.title }}
@@ -26,9 +26,11 @@ jobs:
             echo "::error::O título precisa seguir o padrão tipo(escopo): descrição."
             exit 1
           fi
-          # O Dependabot escreve títulos longos, que não dá para encurtar.
-          if [ "$AUTHOR" != "dependabot[bot]" ] && [ "${#TITLE}" -gt 72 ]; then
-            echo "::error::O título tem ${#TITLE} caracteres; o limite é 72."
+          # O Dependabot escreve títulos longos, que não dá para encurtar: ele só segue o padrão, sem os limites.
+          if [ "$AUTHOR" = "dependabot[bot]" ]; then exit 0; fi
+          subject="${TITLE#*: }"
+          if [ "${#subject}" -gt 60 ] || [ "${#TITLE}" -gt 72 ]; then
+            echo "::error::Descrição com ${#subject} caracteres (limite 60) e título com ${#TITLE} (limite 72)."
             exit 1
           fi
 

@@ -10,6 +10,7 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 - Botão para baixar a cópia dos dados que o app não conseguiu ler.
 - Tabela de títulos e rótulos em quatro idiomas no modelo de roteiro.
 - Relatório de importação avisa sobre campos da vaga que não reconhece.
+- Lint com oxlint no `npm run check` e no CI.
 - CI: título do PR, erros de análise do Semgrep e checagem única `ci`. Dependabot semanal.
 
 ### Alterado
@@ -24,6 +25,7 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 - O aviso de dados ilegíveis só fala em cópia quando ela existe. Sem cópia, nada é gravado por cima até a pessoa escolher.
 - Dados danificados por outra aba não apagam mais o que está aberto.
 - Roteiro com mais de 500 itens em uma lista é recusado com aviso, em vez de perder itens ao recarregar.
+- Sugestões de perguntas para o recrutador, na lista lateral, funcionam pelo teclado.
 - Contraste dos textos coloridos no tema claro e dos botões verdes.
 
 ## [0.1.0] - 2026-12-27

@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check": "tsc && vitest run && vite build"
+    "lint": "oxlint --deny-warnings --report-unused-disable-directives",
+    "check": "npm run lint && tsc && vitest run && vite build"
   },
   "dependencies": {
     "lucide-react": "1.96.0",
@@ -21,6 +22,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
+    "oxlint": "1.98.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite": "8.4.6",

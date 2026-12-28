@@ -16,7 +16,7 @@
 
 ## Regras
 
-- Rode `npm run check` antes de concluir uma mudança.
+- Rode `npm run check` (lint, tipos, testes e build) antes de concluir uma mudança.
 - Não adicione login, servidor, rastreamento nem recurso externo sem decisão do dono. A CSP em `public/_headers` bloqueia conexões de propósito.
 - Nunca use nomes, empresas ou histórias reais em exemplos, testes ou commits.
 - Texto novo de interface entra em `src/i18n.ts` nos quatro idiomas.
@@ -28,6 +28,6 @@
 ## Branches, commits e PRs
 
 - Branch `<tipo>/<descricao-curta>` em inglês, com o ID do card quando entregar um slice. Squash merge.
-- Conventional Commits: tipo em inglês, descrição em português, imperativo, até 72 caracteres.
+- Conventional Commits: tipo em inglês, descrição em português, imperativo. Descrição de até 60 caracteres e título de até 72. O Dependabot só segue o formato, porque o título dele não pode ser encurtado.
 - Commit de IA termina com `Origem: <ia>`. A IA que revisa não é a que executa.
 - Tag, Release, exclusão de branch e configuração são do dono.
