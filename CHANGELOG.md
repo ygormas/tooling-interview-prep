@@ -1,0 +1,33 @@
+# Histórico de mudanças
+
+Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não publicado]
+
+### Adicionado
+
+- Botão para baixar a cópia dos dados que o app não conseguiu ler.
+- Tabela de títulos e rótulos em quatro idiomas no modelo de roteiro.
+- Relatório de importação avisa sobre campos da vaga que não reconhece.
+- CI: título do PR, erros de análise do Semgrep e checagem única `ci`. Dependabot semanal.
+
+### Alterado
+
+- Tema claro em tons pastel, sem branco puro.
+- Uma resposta não pode mais ser salva em branco.
+
+### Corrigido
+
+- Exportar e importar preserva quebras de linha e parágrafos de respostas, avisos e continuações.
+- Roteiros em inglês, espanhol e francês mantêm data, resumo e exigências da vaga.
+- O aviso de dados ilegíveis só fala em cópia quando ela existe. Sem cópia, nada é gravado por cima até a pessoa escolher.
+- Dados danificados por outra aba não apagam mais o que está aberto.
+- Roteiro com mais de 500 itens em uma lista é recusado com aviso, em vez de perder itens ao recarregar.
+- Contraste dos textos coloridos no tema claro e dos botões verdes.
+
+## [0.1.0] - 2026-12-27
+
+### Adicionado
+
+- Primeira versão: importação de roteiro em Markdown, cronômetro, teleprompter, debriefing e guia do processo, em quatro idiomas, com os dados só no navegador.

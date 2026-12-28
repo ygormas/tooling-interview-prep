@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, edited, synchronize, reopened]
   schedule:
     - cron: '0 9 * * 1'
 
@@ -10,6 +11,27 @@ permissions:
   contents: read
 
 jobs:
+  title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Título do PR em Conventional Commits, até 72 caracteres
+        env:
+          LC_ALL: C.UTF-8
+          TITLE: ${{ github.event.pull_request.title }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          pattern='^(feat|fix|docs|refactor|chore|test|style)(\([a-z0-9-]+\))?: .+$'
+          if ! [[ "$TITLE" =~ $pattern ]]; then
+            echo "::error::O título precisa seguir o padrão tipo(escopo): descrição."
+            exit 1
+          fi
+          # O Dependabot escreve títulos longos, que não dá para encurtar.
+          if [ "$AUTHOR" != "dependabot[bot]" ] && [ "${#TITLE}" -gt 72 ]; then
+            echo "::error::O título tem ${#TITLE} caracteres; o limite é 72."
+            exit 1
+          fi
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -41,4 +63,28 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: pipx run semgrep==1.190.0 scan --config p/typescript --config p/react --config p/security-audit --metrics=off --error
+      # O Semgrep sai com código 0 mesmo quando não consegue analisar um arquivo: o relatório também é conferido.
+      - name: Semgrep sem achados e sem erros de análise
+        run: |
+          status=0
+          pipx run semgrep==1.190.0 scan --config p/typescript --config p/react --config p/security-audit \
+            --metrics=off --json --output semgrep.json || status=$?
+          jq -r '.results[] | "::error file=\(.path),line=\(.start.line)::\(.check_id)"' semgrep.json
+          jq -r '.errors[] | "::error::Análise incompleta: \(.path // "") \(.message // "" | gsub("\n"; " "))"' semgrep.json
+          jq -e '(.results | length) == 0 and (.errors | length) == 0' semgrep.json
+          test "$status" -eq 0
+
+  # Reúne as demais: é a única checagem a exigir no ruleset da main.
+  ci:
+    if: always()
+    needs: [title, build, secrets, semgrep]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exigir sucesso de todas as verificações
+        env:
+          EVENT: ${{ github.event_name }}
+          TITLE: ${{ needs.title.result }}
+          OTHERS: ${{ needs.build.result }} ${{ needs.secrets.result }} ${{ needs.semgrep.result }}
+        run: |
+          test "$OTHERS" = "success success success"
+          if [ "$EVENT" = pull_request ]; then test "$TITLE" = success; fi

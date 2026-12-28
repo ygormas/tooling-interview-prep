@@ -40,6 +40,7 @@ import { texts, type Lang } from './i18n';
 import {
   MAX_MD_CHARS,
   createEmptyDebrief,
+  exceedsLimits,
   formatDebriefToMarkdown,
   parseRoadmap,
   serializeRoadmapToMarkdown,
@@ -48,7 +49,7 @@ import {
   type Roadmap,
   type SectionKind
 } from './roadmap';
-import { STORE_KEY, clearStore, loadStore, saveStore, type Job } from './storage';
+import { STORE_KEY, clearStore, loadStore, readBackup, saveStore, type Job } from './storage';
 import { DEMO_SCRIPT_MD, TEMPLATE_COLETA_MD, TEMPLATE_ROTEIRO_MD } from './templates';
 
 const DEMO_ID = 'job_demo';
@@ -70,6 +71,7 @@ export default function App() {
   const [activeJobId, setActiveJobId] = useState(initial.store.activeJobId);
   const [saveFailed, setSaveFailed] = useState(false);
   const [damaged, setDamaged] = useState(initial.damaged);
+  const [backup, setBackup] = useState(readBackup);
   const [historyFilter, setHistoryFilter] = useState('all'); // 'all' | 'positive' | 'negative' | 'pending'
 
   // Roteiro estruturado ativo & Debriefing ativo
@@ -102,6 +104,7 @@ export default function App() {
   const [isDragging, setIsDragging] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
+  const [editError, setEditError] = useState(false);
   const [editForm, setEditForm] = useState({ title: '', targetSec: 60, body: '', watchOut: '', followUp: '' });
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<null | { kind: 'delete'; jobId: string } | { kind: 'wipe' }>(null);
@@ -125,6 +128,8 @@ export default function App() {
   // ARMAZENAMENTO LOCAL
   // ==========================================================================
   const save = (jobs: Job[], activeId: string) => {
+    // Sem cópia dos dados ilegíveis, gravar por cima os apagaria. O aviso na tela pede a decisão.
+    if (damaged && !damaged.backedUp) return false;
     const ok = saveStore({ jobs, activeJobId: activeId, lang, darkMode });
     setSaveFailed(!ok);
     return ok;
@@ -140,6 +145,13 @@ export default function App() {
     return save(next, jobId);
   };
 
+  // Fecha o aviso de dados ilegíveis e grava o que ficou esperando.
+  const resolveDamaged = () => {
+    const waiting = damaged && !damaged.backedUp;
+    setDamaged(null);
+    if (waiting && jobsList.length) setSaveFailed(!saveStore({ jobs: jobsList, activeJobId, lang, darkMode }));
+  };
+
   const updateDebrief = (patch: Partial<Debrief>) => {
     const next = { ...debriefForm, ...patch, updatedAt: Date.now() };
     setDebriefForm(next);
@@ -149,6 +161,7 @@ export default function App() {
   // Só preferências e vaga ativa. O conteúdo é gravado por persistJob.
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     if (jobsList.length) save(jobsList, activeJobId);
   }, [lang, darkMode, activeJobId]);
 
@@ -156,7 +169,10 @@ export default function App() {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== STORE_KEY && e.key !== null) return;
-      const { store } = loadStore();
+      const { store, damaged: unreadable } = loadStore();
+      setBackup(readBackup());
+      // O que está aberto nesta aba continua na tela.
+      if (unreadable) return setDamaged(unreadable);
       const job = store.jobs.find(j => j.id === activeJobId) ?? store.jobs[0];
       setJobsList(store.jobs);
       if (job) {
@@ -222,7 +238,8 @@ export default function App() {
     if (!ok) return;
     setJobsList([]);
     setActiveJobId('');
-    setDamaged(false);
+    setDamaged(null);
+    setBackup(null);
     setPastedMdText('');
     setRoadmap(parseRoadmap(DEMO_SCRIPT_MD)!.roadmap);
     setDebriefForm(createEmptyDebrief());
@@ -429,10 +446,13 @@ export default function App() {
     URL.revokeObjectURL(url);
   };
 
+  const downloadUnreadable = (raw: string) => downloadMarkdownFile('prepstudio-copia.txt', raw);
+
   const applyMarkdownRoadmap = (mdContent: string) => {
     if (mdContent.length > MAX_MD_CHARS) return triggerToast(t.fileSize);
     const parsed = parseRoadmap(mdContent);
     if (!parsed) return triggerToast(t.noQuestionsToast);
+    if (exceedsLimits(parsed.roadmap)) return triggerToast(t.tooMany);
     const isDemo = mdContent === DEMO_SCRIPT_MD;
     const existingDemo = isDemo && jobsList.find(j => j.id === DEMO_ID);
     if (existingDemo) return handleSelectSavedJob(existingDemo);
@@ -477,11 +497,14 @@ export default function App() {
       watchOut: currentQuestion.watchOut || '',
       followUp: currentQuestion.followUp || ''
     });
+    setEditError(false);
     setShowEditModal(true);
   };
 
   const saveQuickEdit = () => {
     if (!currentQuestion) return;
+    // Pergunta sem resposta não volta na importação do arquivo exportado.
+    if (!editForm.body.trim()) return setEditError(true);
     const updatedQuestions = roadmap.questions.map((q, idx) => {
       if (idx !== currentQIndex) return q;
       return {
@@ -653,14 +676,30 @@ export default function App() {
   };
   const panel = darkMode ? 'bg-[#0d1323] border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900';
 
+  const renderDataButtons = () => (
+    <div className="flex flex-wrap gap-2">
+      {backup !== null && (
+        <button onClick={() => downloadUnreadable(backup)} className="rounded-xl border border-indigo-500 px-3 py-2 text-xs font-bold text-indigo-400">
+          {t.downloadCopy}
+        </button>
+      )}
+      <button onClick={() => setConfirmAction({ kind: 'wipe' })} className="rounded-xl border border-rose-500 px-3 py-2 text-xs font-bold text-rose-400">
+        {t.wipeBtn}
+      </button>
+    </div>
+  );
+
   // Avisos e janelas comuns a todas as telas
   const renderOverlays = () => (
     <>
       {(saveFailed || damaged) && (
         <div role="alert" className="sticky top-0 z-40 shrink-0 bg-rose-700 px-4 py-2 text-center text-sm font-semibold text-white">
-          {saveFailed ? t.saveFailed : t.damaged}
-          {!saveFailed && (
-            <button onClick={() => setDamaged(false)} className="ml-3 underline">{t.close}</button>
+          {damaged ? (damaged.backedUp ? t.damaged : t.damagedNoCopy) : t.saveFailed}
+          {damaged && (
+            <>
+              <button onClick={() => { downloadUnreadable(damaged.raw); resolveDamaged(); }} className="ml-3 min-h-7 underline">{t.downloadCopy}</button>
+              <button onClick={resolveDamaged} className="ml-3 min-h-7 underline">{damaged.backedUp ? t.close : t.discardOld}</button>
+            </>
           )}
         </div>
       )}
@@ -800,7 +839,7 @@ export default function App() {
                 </a>
                 <button
                   onClick={() => applyMarkdownRoadmap(DEMO_SCRIPT_MD)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>{t.btnLoadDemo}</span>
@@ -928,7 +967,7 @@ export default function App() {
                   <button
                     onClick={() => applyMarkdownRoadmap(pastedMdText)}
                     disabled={!pastedMdText.trim()}
-                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-sm font-bold flex items-center gap-2 transition"
+                    className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white text-sm font-bold flex items-center gap-2 transition"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{t.btnApplyScript}</span>
@@ -952,9 +991,7 @@ export default function App() {
 
           <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm ${panel}`}>
             <p className="max-w-3xl">{t.privacy}</p>
-            <button onClick={() => setConfirmAction({ kind: 'wipe' })} className="rounded-xl border border-rose-500 px-3 py-2 text-xs font-bold text-rose-500">
-              {t.wipeBtn}
-            </button>
+            {renderDataButtons()}
           </div>
         </main>
 
@@ -1031,7 +1068,7 @@ export default function App() {
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 onClick={() => setScreen('setup')}
-                className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold flex items-center gap-1.5 transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{t.newJobBtn}</span>
@@ -1120,7 +1157,7 @@ export default function App() {
               </h3>
 
               {historyInsights.lessons.length === 0 ? (
-                <p className={`text-xs italic ${darkMode ? 'text-slate-500' : 'text-slate-500'}`}>
+                <p className={`text-xs italic ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
                   {t.noLessonsYet}
                 </p>
               ) : (
@@ -1236,7 +1273,7 @@ export default function App() {
                           <span className="font-bold text-slate-400">
                             {t.selfScoreLabel} <strong className="text-amber-400">{d.selfScore}/5 ★</strong>
                           </span>
-                          <span className="text-xs text-slate-500">
+                          <span className="text-xs text-slate-400">
                             Feedback: {d.receivedFeedback ? t.yesOption : t.noOption}
                           </span>
                         </div>
@@ -1245,7 +1282,7 @@ export default function App() {
                             {d.howWasIt || d.doDifferently || d.selfEvaluation}
                           </p>
                         ) : (
-                          <p className="italic text-slate-500">
+                          <p className="italic text-slate-400">
                             {t.noDebrief}
                           </p>
                         )}
@@ -1311,9 +1348,7 @@ export default function App() {
 
           <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 text-sm ${panel}`}>
             <p className="max-w-3xl">{t.privacy}</p>
-            <button onClick={() => setConfirmAction({ kind: 'wipe' })} className="rounded-xl border border-rose-500 px-3 py-2 text-xs font-bold text-rose-500">
-              {t.wipeBtn}
-            </button>
+            {renderDataButtons()}
           </div>
         </main>
       </div>
@@ -1391,7 +1426,7 @@ export default function App() {
                 }}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
                   centerMode === 'rescue'
-                    ? 'bg-sky-600 text-white border-sky-500'
+                    ? 'bg-sky-700 text-white border-sky-500'
                     : darkMode
                     ? 'bg-[#10192e] hover:bg-[#162340] text-sky-300 border-sky-800/70'
                     : 'bg-sky-50 hover:bg-sky-100 text-sky-800 border-sky-200'
@@ -1408,7 +1443,7 @@ export default function App() {
                 }}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
                   centerMode === 'avoid'
-                    ? 'bg-amber-600 text-white border-amber-500'
+                    ? 'bg-amber-700 text-white border-amber-500'
                     : darkMode
                     ? 'bg-[#1c1610] hover:bg-[#2a2015] text-amber-300 border-amber-800/70'
                     : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
@@ -1426,7 +1461,7 @@ export default function App() {
                 }}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                   centerMode === 'debrief'
-                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    ? 'bg-emerald-700 text-white border-emerald-500'
                     : darkMode
                     ? 'bg-[#0f1f1c] hover:bg-[#152e29] text-emerald-300 border-emerald-800/70'
                     : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
@@ -1802,7 +1837,7 @@ export default function App() {
                 }}
                 className={`py-1.5 px-1.5 rounded-lg text-xs font-bold truncate transition ${
                   centerMode === 'rescue' || centerMode === 'avoid'
-                    ? 'bg-sky-600 text-white'
+                    ? 'bg-sky-700 text-white'
                     : darkMode
                     ? 'bg-[#11182b] text-slate-300 hover:bg-slate-800'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -2000,7 +2035,7 @@ export default function App() {
                       }`}
                     >
                       {q.paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p}</p>
+                        <p key={pIdx} className="whitespace-pre-line">{p}</p>
                       ))}
                     </div>
 
@@ -2017,7 +2052,7 @@ export default function App() {
                             <strong className="uppercase tracking-wider block text-xs text-amber-400 mb-0.5">
                               {t.coachingWatchOut}
                             </strong>
-                            {q.watchOut}
+                            <span className="whitespace-pre-line">{q.watchOut}</span>
                           </div>
                         )}
                         {q.followUp && (
@@ -2031,7 +2066,7 @@ export default function App() {
                             <strong className="uppercase tracking-wider block text-xs text-slate-400 mb-0.5">
                               {t.coachingFollowUp}
                             </strong>
-                            {q.followUp}
+                            <span className="whitespace-pre-line">{q.followUp}</span>
                           </div>
                         )}
                       </div>
@@ -2129,7 +2164,7 @@ export default function App() {
                         onClick={() => updateDebrief({ finalResult: 'positive' })}
                         className={`py-2.5 px-2 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition ${
                           debriefForm.finalResult === 'positive'
-                            ? 'bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-600/20'
+                            ? 'bg-emerald-700 text-white border-emerald-400 shadow-md shadow-emerald-600/20'
                             : darkMode
                             ? 'bg-[#090e1a] border-slate-700 text-slate-300 hover:border-emerald-500/60'
                             : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-emerald-50'
@@ -2283,9 +2318,9 @@ export default function App() {
                           onClick={() => updateDebrief({ selfScore: starVal })}
                           className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition ${
                             active
-                              ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                              ? 'bg-amber-500/20 border-amber-400 text-amber-400'
                               : darkMode
-                              ? 'bg-[#090e1a] border-slate-800 text-slate-500'
+                              ? 'bg-[#090e1a] border-slate-800 text-slate-400'
                               : 'bg-slate-100 border-slate-200 text-slate-400'
                           }`}
                         >
@@ -2394,7 +2429,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleSaveDebriefing}
-                    className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition"
+                    className="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{t.saveDebriefBtn}</span>
@@ -2610,7 +2645,7 @@ export default function App() {
                       }`}
                     >
                       {currentQuestion.paragraphs.map((para, idx) => (
-                        <p key={idx}>{para}</p>
+                        <p key={idx} className="whitespace-pre-line">{para}</p>
                       ))}
                     </div>
                   </div>
@@ -2629,7 +2664,7 @@ export default function App() {
                           <span className="block text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1">
                             {t.coachingWatchOut}
                           </span>
-                          {currentQuestion.watchOut}
+                          <span className="whitespace-pre-line">{currentQuestion.watchOut}</span>
                         </div>
                       )}
 
@@ -2644,7 +2679,7 @@ export default function App() {
                           <span className="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1">
                             {t.coachingFollowUp}
                           </span>
-                          {currentQuestion.followUp}
+                          <span className="whitespace-pre-line">{currentQuestion.followUp}</span>
                         </div>
                       )}
                     </div>
@@ -2788,13 +2823,16 @@ export default function App() {
               </label>
               <textarea
                   id="e-body"
+                aria-invalid={editError}
+                aria-describedby={editError ? 'e-body-error' : undefined}
                 rows={6}
                 value={editForm.body}
-                onChange={(e) => setEditForm({ ...editForm, body: e.target.value })}
+                onChange={(e) => { setEditForm({ ...editForm, body: e.target.value }); setEditError(false); }}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none leading-relaxed ${
                   darkMode ? 'bg-[#090e1a] border-slate-700' : 'bg-slate-50 border-slate-300'
                 }`}
               />
+              {editError && <p id="e-body-error" role="alert" className="mt-1 text-xs font-semibold text-rose-400">{t.emptyAnswer}</p>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2847,7 +2885,7 @@ export default function App() {
                 </button>
                 <button
                   onClick={saveQuickEdit}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+                  className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold"
                 >
                   {t.saveChanges}
                 </button>

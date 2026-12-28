@@ -6,6 +6,22 @@
   outline-offset: 2px;
 }
 
+/* Tema claro: tons pastel no lugar do branco puro, e textos de destaque com contraste de 4,5:1 ou mais.
+   Fora das camadas do Tailwind, para valer sobre as classes usadas nos dois temas. */
+[data-theme="light"] {
+  .bg-white { background-color: #f9faff; }
+  .bg-white\/90 { background-color: rgb(249 250 255 / 0.9); }
+  .bg-slate-50 { background-color: #eff2fb; }
+  .text-amber-400 { color: var(--color-amber-800); }
+  .text-emerald-400 { color: var(--color-emerald-800); }
+  .text-rose-400 { color: var(--color-rose-700); }
+  .text-indigo-300, .text-indigo-400 { color: var(--color-indigo-700); }
+  .text-sky-400 { color: var(--color-sky-800); }
+  .text-slate-400, .text-slate-500 { color: var(--color-slate-600); }
+  .hover\:bg-slate-800:hover { background-color: var(--color-slate-200); }
+  .hover\:bg-rose-950\/60:hover { background-color: var(--color-rose-100); }
+}
+
 button:not(:disabled) { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {

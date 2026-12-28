@@ -1,8 +1,33 @@
 # Instruções para agentes
 
+## Contexto
+
+| | |
+|---|---|
+| O que é | PrepStudio: treino de entrevistas a partir de um roteiro em Markdown |
+| Bucket | `tooling-` |
+| Tipo | `type-app` |
+| Visibilidade | **público** |
+| Trilha | **M · Padrão** (decisão do dono, 28/12/2026): o app recebe dados pessoais, que ficam só no navegador de cada pessoa |
+| Nível ASVS | **L2** |
+| Licença | sem licença: todos os direitos reservados |
+| Publicação | Cloudflare Pages, em https://entrevista.morettilabs.com.br. Cada merge na `main` publica |
+| Padrão vigente | `STANDARDS.md` do repositório `index` |
+
+## Regras
+
 - Rode `npm run check` antes de concluir uma mudança.
 - Não adicione login, servidor, rastreamento nem recurso externo sem decisão do dono. A CSP em `public/_headers` bloqueia conexões de propósito.
 - Nunca use nomes, empresas ou histórias reais em exemplos, testes ou commits.
 - Texto novo de interface entra em `src/i18n.ts` nos quatro idiomas.
-- Mudou o formato do roteiro? Atualize `src/roadmap.ts`, o modelo em `src/templates.ts` e os testes.
-- Só mostre "salvo" depois que `saveStore` retornar `true`.
+- Mudou o formato do roteiro? Atualize `src/roadmap.ts`, o modelo e os termos em `src/templates.ts` e os testes.
+- O que é exportado precisa voltar igual na importação. O que foi salvo nunca volta cortado.
+- Só mostre "salvo" depois que `saveStore` retornar `true`, e só fale em cópia quando `backedUp` for `true`.
+- Tema claro em tons pastel, sem branco puro, com contraste mínimo de 4,5:1.
+
+## Branches, commits e PRs
+
+- Branch `<tipo>/<descricao-curta>` em inglês, com o ID do card quando entregar um slice. Squash merge.
+- Conventional Commits: tipo em inglês, descrição em português, imperativo, até 72 caracteres.
+- Commit de IA termina com `Origem: <ia>`. A IA que revisa não é a que executa.
+- Tag, Release, exclusão de branch e configuração são do dono.
