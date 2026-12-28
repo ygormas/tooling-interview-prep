@@ -9,5 +9,33 @@
     "jsx-a11y/no-autofocus": "off",
     "jsx-a11y/prefer-tag-over-role": "off"
   },
+  // Regra de dependência da trilha M (docs/adr/0001-stack-e-regra-de-dependencia.md): a leitura do roteiro e os textos não dependem de nada,
+  // o armazenamento só conhece o roteiro, e só ele acessa o navegador para gravar.
+  "overrides": [
+    {
+      "files": ["src/**"],
+      "rules": {
+        "react/no-danger": "error",
+        "eslint/no-restricted-globals": ["error", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-properties": [
+          "error",
+          { "property": "localStorage", "message": "Use src/storage.ts." },
+          { "property": "sessionStorage", "message": "Use src/storage.ts." },
+          { "property": "sendBeacon", "message": "O app não envia dados." }
+        ]
+      }
+    },
+    {
+      "files": ["src/roadmap.ts", "src/templates.ts", "src/i18n.ts"],
+      "rules": { "eslint/no-restricted-imports": ["error", { "patterns": [{ "regex": ".", "message": "Este arquivo não importa nada." }] }] }
+    },
+    {
+      "files": ["src/storage.ts"],
+      "rules": {
+        "eslint/no-restricted-globals": ["error", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-imports": ["error", { "patterns": [{ "group": ["*", "!./roadmap"], "message": "storage.ts só importa roadmap.ts." }] }]
+      }
+    }
+  ],
   "ignorePatterns": ["dist"]
 }
