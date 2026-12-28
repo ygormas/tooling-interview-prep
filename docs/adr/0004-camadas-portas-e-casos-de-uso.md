@@ -1,6 +1,7 @@
 # 0004 — Camadas, portas e um arquivo por caso de uso
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Status: aceita, com o merge do PR que traz este arquivo
 - Substitui: [0001](0001-stack-e-regra-de-dependencia.md)
 

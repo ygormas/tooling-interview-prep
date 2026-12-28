@@ -1,6 +1,7 @@
 # Modelo de ameaças — PrepStudio
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Trilha e nível ASVS: M · L2
 - Fluxo crítico: a pessoa importa o roteiro, que traz dados da carreira dela, o app grava no
   navegador e devolve tudo na exportação.

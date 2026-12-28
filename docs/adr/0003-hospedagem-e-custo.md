@@ -1,6 +1,7 @@
 # 0003 — Cloudflare Pages, com cabeçalhos de segurança
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Status: aceita, com o merge do PR que traz este arquivo
 
 ## Contexto

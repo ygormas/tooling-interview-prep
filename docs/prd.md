@@ -1,6 +1,7 @@
 # PRD — PrepStudio
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Trilha: M · ASVS L2
 - Versão descrita: 0.2.0. Este PRD foi escrito depois da primeira versão e registra o que o app já faz.
 

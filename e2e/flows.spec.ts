@@ -191,6 +191,14 @@ test.describe('debriefing e vagas', () => {
     await expect(page.getByLabel(t.q1HowWasIt)).toHaveValue('Conversa tranquila.');
   });
 
+  test('"Nova vaga" pelo teclado leva ao começo da tela inicial', async ({ page }) => {
+    await openHistory(page);
+    await page.getByRole('button', { name: t.newJobBtn }).press('Enter');
+    await expect(page.getByRole('heading', { level: 1, name: t.setupTitle })).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: t.myJobsBtn })).toBeFocused();
+  });
+
   test('duplica, troca de vaga e exclui até voltar ao início', async ({ page }) => {
     await openHistory(page);
     const main = page.getByRole('main');
