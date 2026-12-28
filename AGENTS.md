@@ -19,6 +19,7 @@
 - Antes de mudar `src/`, leia `docs/arquitetura/regras.md`. O lint confere os imports, o acesso ao `localStorage` e as chamadas de rede comuns.
 - Escopo em `docs/prd.md`, ameaças em `docs/threat-model.md` e decisões em `docs/adr/`. Mudou uma decisão? Escreva um ADR novo.
 - Rode `npm run check` (lint, tipos, testes e build) antes de concluir uma mudança.
+- Mudou uma tela ou um fluxo? Rode também `npm run test:e2e`, que testa o site gerado no Chromium. Fluxo novo ganha teste em `e2e/`.
 - Não adicione login, servidor, rastreamento nem recurso externo sem decisão do dono. A CSP em `public/_headers` bloqueia conexões de propósito.
 - Nunca use nomes, empresas ou histórias reais em exemplos, testes ou commits.
 - Texto novo de interface entra em `src/i18n.ts` nos quatro idiomas.

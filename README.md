@@ -52,6 +52,8 @@ npm run check
 
 `npm run check` roda o lint, confere os tipos, roda os testes e gera o site em `dist/`.
 
+`npm run test:e2e` testa os fluxos principais no Chromium. Na primeira vez, rode antes `npx playwright install chromium`.
+
 | Arquivo | Função |
 |---|---|
 | `src/roadmap.ts` | Lê, valida e exporta o roteiro em Markdown |
