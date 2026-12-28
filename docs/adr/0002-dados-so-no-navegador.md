@@ -1,6 +1,7 @@
 # 0002 — Dados só no navegador, sem login nem servidor
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Status: aceita, com o merge do PR que traz este arquivo
 
 ## Contexto

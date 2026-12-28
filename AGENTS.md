@@ -22,10 +22,10 @@
 - Mudou uma tela ou um fluxo? Rode também `npm run test:e2e`, que testa o site gerado no Chromium. Fluxo novo ganha teste em `e2e/`.
 - Não adicione login, servidor, rastreamento nem recurso externo sem decisão do dono. A CSP em `public/_headers` bloqueia conexões de propósito.
 - Nunca use nomes, empresas ou histórias reais em exemplos, testes ou commits.
-- Texto novo de interface entra em `src/i18n.ts` nos quatro idiomas.
-- Mudou o formato do roteiro? Atualize `src/roadmap.ts`, o modelo e os termos em `src/templates.ts` e os testes.
+- Texto novo de interface entra em `src/conteudo/i18n.ts` nos quatro idiomas.
+- Mudou o formato do roteiro? Atualize `src/dominio/roadmap.ts`, o modelo e os termos em `src/conteudo/templates.ts` e os testes.
 - O que é exportado precisa voltar igual na importação. O que foi salvo nunca volta cortado.
-- Só mostre "salvo" depois que `saveStore` retornar `true`, e só fale em cópia quando `backedUp` for `true`.
+- Só mostre "salvo" depois que `save`, da porta de armazenamento, retornar `true`, e só fale em cópia quando `backedUp` for `true`.
 - Tema claro em tons pastel, sem branco puro, com contraste mínimo de 4,5:1.
 
 ## Branches, commits e PRs

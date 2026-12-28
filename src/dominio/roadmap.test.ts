@@ -1,7 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { MAX_ITEMS, classifySection, exceedsLimits, parseRoadmap, sanitizeDebrief, sanitizeRoadmap, serializeRoadmapToMarkdown, splitTitleAndTime, type SectionKind } from './roadmap';
-import { BACKUP_KEY, STORE_KEY, clearStore, loadStore, parseStore, readBackup, saveStore } from './storage';
-import { DEMO_SCRIPT_MD, ROTEIRO_TERMS, TEMPLATE_ROTEIRO_MD } from './templates';
+import { DEMO_SCRIPT_MD, ROTEIRO_TERMS, TEMPLATE_ROTEIRO_MD } from '../conteudo/templates';
 
 const EN = `# Interview script: Ana Example, Sample Company
 
@@ -131,11 +130,6 @@ describe('dados salvos', () => {
     expect(r.questions[0]).not.toHaveProperty('extra');
     expect(sanitizeDebrief({ selfScore: 99, finalResult: 'x' })).toMatchObject({ selfScore: 4, finalResult: 'pending' });
   });
-
-  it('recusa um armazenamento danificado em vez de perder vagas em silêncio', () => {
-    expect(() => parseStore('{')).toThrow();
-    expect(() => parseStore('{"jobs":[{"id":"a"}]}')).toThrow();
-  });
 });
 
 describe('exportar e importar respostas editadas (F2)', () => {
@@ -219,55 +213,5 @@ describe('limites iguais na importação e na recuperação (F1)', () => {
     const r = parseRoadmap(DEMO_SCRIPT_MD)!.roadmap;
     r.questions[0].watchOut = 'a'.repeat(n);
     expect(sanitizeRoadmap(JSON.parse(JSON.stringify(r)))).toEqual(r);
-  });
-});
-
-describe('dados salvos que não dá para ler (S1)', () => {
-  const memory = (refuse: (key: string) => boolean = () => false) => {
-    const m = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
-      getItem: (k: string) => m.get(k) ?? null,
-      setItem: (k: string, v: string) => { if (refuse(k)) throw new Error('QuotaExceededError'); m.set(k, v); },
-      removeItem: (k: string) => m.delete(k)
-    });
-    return m;
-  };
-  afterEach(() => vi.unstubAllGlobals());
-
-  it('guarda a cópia e informa que guardou', () => {
-    memory().set(STORE_KEY, '{ruim');
-    expect(loadStore().damaged).toEqual({ raw: '{ruim', backedUp: true });
-    expect(readBackup()).toBe('{ruim');
-    expect(loadStore().damaged?.backedUp).toBe(true);
-  });
-
-  it('sem espaço, informa que não há cópia e mantém o original', () => {
-    const m = memory(k => k === BACKUP_KEY);
-    m.set(STORE_KEY, '{ruim');
-    expect(loadStore().damaged).toEqual({ raw: '{ruim', backedUp: false });
-    expect(m.get(STORE_KEY)).toBe('{ruim');
-    expect(readBackup()).toBeNull();
-  });
-
-  it('não apaga uma cópia anterior diferente', () => {
-    const m = memory();
-    m.set(BACKUP_KEY, 'antiga').set(STORE_KEY, '{nova');
-    expect(loadStore().damaged).toEqual({ raw: '{nova', backedUp: false });
-    expect(readBackup()).toBe('antiga');
-  });
-
-  it('acesso negado não gera aviso falso', () => {
-    vi.stubGlobal('localStorage', { getItem: () => { throw new Error('SecurityError'); } });
-    expect(loadStore().damaged).toBeNull();
-    expect(readBackup()).toBeNull();
-    expect(saveStore(loadStore().store)).toBe(false);
-  });
-
-  it('apagar os dados remove também a cópia', () => {
-    const m = memory();
-    m.set(STORE_KEY, '{ruim');
-    loadStore();
-    expect(clearStore()).toBe(true);
-    expect(m.size).toBe(0);
   });
 });

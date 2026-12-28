@@ -1,7 +1,8 @@
 # 0001 — React e TypeScript, com a regra de dependência no lint
 
 - Data: 2026-12-28
-- Status: aceita, com o merge do PR que traz este arquivo
+- Origem: claude · 2026-12-28
+- Status: substituída pela [0004](0004-camadas-portas-e-casos-de-uso.md)
 
 ## Contexto
 

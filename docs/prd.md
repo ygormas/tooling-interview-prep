@@ -1,6 +1,7 @@
 # PRD — PrepStudio
 
 - Data: 2026-12-28
+- Origem: claude · 2026-12-28
 - Trilha: M · ASVS L2
 - Versão descrita: 0.2.0. Este PRD foi escrito depois da primeira versão e registra o que o app já faz.
 
@@ -38,9 +39,9 @@ Pessoas em processo seletivo, em português, inglês, espanhol ou francês. Não
 | Requisito | Como se confere |
 |---|---|
 | O app não envia dados pela rede. Eles só saem quando a pessoa exporta ou copia | CSP com `connect-src 'none'` e regra de lint contra as chamadas de rede comuns |
-| O roteiro exportado volta igual | Testes de ida e volta em `src/roadmap.test.ts` |
-| "Salvo" só aparece quando salvou | Testes de `src/storage.ts` e revisão |
-| Os quatro idiomas têm os mesmos textos | `src/i18n.test.ts` |
+| O roteiro exportado volta igual | Testes de ida e volta em `src/dominio/roadmap.test.ts` |
+| "Salvo" só aparece quando salvou | Testes de `src/casos/`, `src/adaptadores/` e `e2e/` |
+| Os quatro idiomas têm os mesmos textos | `src/conteudo/i18n.test.ts` |
 | Contraste mínimo de 4,5:1 nos textos | Medição nas telas; não há teste automático |
 | Funciona no celular e no computador | Conferência manual; não há teste automático |
 | Uso com leitor de tela | **Ainda não testado** |

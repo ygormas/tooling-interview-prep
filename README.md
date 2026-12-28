@@ -54,13 +54,13 @@ npm run check
 
 `npm run test:e2e` testa os fluxos principais no Chromium. Na primeira vez, rode antes `npx playwright install chromium`.
 
-| Arquivo | Função |
+| Pasta | Função |
 |---|---|
-| `src/roadmap.ts` | Lê, valida e exporta o roteiro em Markdown |
-| `src/storage.ts` | Salva e recupera os dados no navegador |
-| `src/templates.ts` | Modelos e exemplo fictício |
-| `src/i18n.ts` | Textos nos quatro idiomas |
-| `src/App.tsx`, `src/Stage.tsx`, `src/Modal.tsx` | Telas |
+| `src/dominio/` | Lê, valida e exporta o roteiro em Markdown, e define a vaga salva |
+| `src/conteudo/` | Textos nos quatro idiomas, modelos e exemplo fictício |
+| `src/casos/` | Casos de uso: importar, editar, treinar, salvar e rever o histórico |
+| `src/portas/`, `src/adaptadores/` | O que o app pede ao navegador, e como o navegador atende |
+| `src/tela/` | Telas em React |
 
 Quem pode importar o quê está em [docs/arquitetura/regras.md](docs/arquitetura/regras.md), e o lint confere.
 
@@ -81,4 +81,3 @@ O comando é `npm run build` e a pasta de saída é `dist`. O arquivo `public/_h
 - Testar com leitor de tela.
 - Testar com roteiros gerados por IA em inglês, espanhol e francês.
 - Reduzir os controles do cabeçalho no computador.
-- Dividir `src/App.tsx`, que concentra as telas.

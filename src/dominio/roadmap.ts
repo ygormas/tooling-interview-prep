@@ -1,4 +1,4 @@
-// Leitura, validação e escrita do roteiro em Markdown. Sem React e sem acesso a rede.
+// Leitura, validação e escrita do roteiro em Markdown.
 
 export type Question = {
   id: string;

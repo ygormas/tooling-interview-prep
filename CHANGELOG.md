@@ -8,11 +8,12 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 ### Adicionado
 
 - PRD, modelo de ameaças, decisões técnicas e regras de arquitetura em `docs/`.
-- Lint verifica os imports entre arquivos, o acesso ao armazenamento, as chamadas de rede comuns e o HTML injetado, com testes das violações.
+- Lint verifica os imports entre camadas, o acesso ao armazenamento, as chamadas de rede comuns e o HTML injetado, com testes das violações.
 - Testes dos fluxos principais no navegador, no CI.
 
 ### Alterado
 
+- Código dividido em camadas, com portas para o armazenamento e a saída de texto, casos de uso testados sem navegador e telas em componentes. O formato salvo não mudou.
 - README com as seções do padrão. O modelo de ameaças saiu do `SECURITY.md` e foi para `docs/`.
 
 ## [0.2.0] - 2026-12-28

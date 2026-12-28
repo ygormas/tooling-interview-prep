@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test as base, type Download, type Page } from '@playwright/test';
-import { texts } from '../src/i18n';
+import { texts } from '../src/conteudo/i18n';
 
 export { expect };
 export const t = texts('pt');

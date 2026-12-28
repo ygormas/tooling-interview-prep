@@ -9,8 +9,8 @@
     "jsx-a11y/no-autofocus": "off",
     "jsx-a11y/prefer-tag-over-role": "off"
   },
-  // Regra de dependência da trilha M (docs/adr/0001-stack-e-regra-de-dependencia.md): a leitura do roteiro e os textos não dependem de nada,
-  // o armazenamento só conhece o roteiro, e só ele acessa o navegador para gravar.
+  // Regra de dependência das camadas: docs/arquitetura/regras.md e docs/adr/0004-camadas-portas-e-casos-de-uso.md.
+  // As exceções ("!") são os únicos imports aceitos em cada camada.
   "overrides": [
     {
       "files": ["src/**"],
@@ -19,9 +19,9 @@
         "eslint/no-restricted-globals": ["error", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
         "eslint/no-restricted-properties": [
           "error",
-          { "property": "localStorage", "message": "Use src/storage.ts." },
-          { "property": "sessionStorage", "message": "Use src/storage.ts." },
-          { "property": "indexedDB", "message": "Use src/storage.ts." },
+          { "property": "localStorage", "message": "Use a porta de armazenamento." },
+          { "property": "sessionStorage", "message": "Use a porta de armazenamento." },
+          { "property": "indexedDB", "message": "Use a porta de armazenamento." },
           { "property": "fetch", "message": "O app não envia dados." },
           { "property": "XMLHttpRequest", "message": "O app não envia dados." },
           { "property": "WebSocket", "message": "O app não envia dados." },
@@ -31,14 +31,56 @@
       }
     },
     {
-      "files": ["src/roadmap.ts", "src/templates.ts", "src/i18n.ts"],
+      "files": ["src/dominio/**"],
       "rules": {
         "eslint/no-restricted-globals": ["error", "window", "globalThis", "self", "document", "navigator", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
-        "eslint/no-restricted-imports": ["error", { "patterns": [{ "regex": ".", "message": "Este arquivo não importa nada." }] }]
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["*", "!./*"], "message": "O domínio só importa o próprio domínio." },
+          { "regex": "[^.]/\\.\\.(/|$)|^\\./\\.\\.", "message": "Use o caminho direto." }
+        ] }]
       }
     },
     {
-      "files": ["src/storage.ts"],
+      "files": ["src/conteudo/**"],
+      "rules": {
+        "eslint/no-restricted-globals": ["error", "window", "globalThis", "self", "document", "navigator", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["*", "!./*"], "message": "O conteúdo não importa outras camadas." },
+          { "regex": "[^.]/\\.\\.(/|$)|^\\./\\.\\.", "message": "Use o caminho direto." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/portas/**"],
+      "rules": {
+        "eslint/no-restricted-globals": ["error", "window", "globalThis", "self", "document", "navigator", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["*", "!./*", "!../dominio/*"], "message": "As portas só importam o domínio." },
+          { "regex": "[^.]/\\.\\.(/|$)|^\\./\\.\\.", "message": "Use o caminho direto." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/casos/**"],
+      "rules": {
+        "eslint/no-restricted-globals": ["error", "window", "globalThis", "self", "document", "navigator", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["*", "!./*", "!../dominio/*", "!../conteudo/*", "!../portas/*"], "message": "Os casos só importam domínio, conteúdo e portas." },
+          { "regex": "[^.]/\\.\\.(/|$)|^\\./\\.\\.", "message": "Use o caminho direto." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/adaptadores/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "group": ["*", "!./*", "!../dominio/*", "!../portas/*"], "message": "Os adaptadores só importam domínio e portas." },
+          { "regex": "[^.]/\\.\\.(/|$)|^\\./\\.\\.", "message": "Use o caminho direto." }
+        ] }]
+      }
+    },
+    {
+      "files": ["src/adaptadores/browserStorage.ts"],
       "rules": {
         "eslint/no-restricted-globals": ["error", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
         "eslint/no-restricted-properties": [
@@ -50,9 +92,27 @@
           { "property": "WebSocket", "message": "O app não envia dados." },
           { "property": "EventSource", "message": "O app não envia dados." },
           { "property": "sendBeacon", "message": "O app não envia dados." }
-        ],
-        "eslint/no-restricted-imports": ["error", { "patterns": [{ "group": ["*", "!./roadmap"], "message": "storage.ts só importa roadmap.ts." }] }]
+        ]
       }
+    },
+    {
+      // As telas recebem as portas prontas de src/main.tsx.
+      "files": ["src/tela/**"],
+      "rules": {
+        "eslint/max-lines": ["error", 400],
+        "eslint/no-restricted-imports": ["error", { "patterns": [
+          { "regex": "(^|/)(adaptadores|main)(/|$)", "message": "A tela usa as portas, não os adaptadores." }
+        ] }]
+      }
+    },
+    {
+      // App.tsx só escolhe a tela.
+      "files": ["src/tela/App.tsx"],
+      "rules": { "eslint/max-lines": ["error", 40] }
+    },
+    {
+      "files": ["src/**/*.test.ts"],
+      "rules": { "eslint/no-restricted-imports": "off", "eslint/no-restricted-globals": "off" }
     }
   ],
   "ignorePatterns": ["dist"]
