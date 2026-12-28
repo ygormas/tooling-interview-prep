@@ -42,7 +42,7 @@ site. Nenhum roteiro vai do navegador para a hospedagem.
 |---|---|---|---|---|---|
 | A1 | Importação | T/E | O arquivo traz HTML ou script | mitigada | O React mostra tudo como texto, o lint proíbe `dangerouslySetInnerHTML` e a CSP só aceita script do próprio site |
 | A2 | Importação | D | O arquivo é grande demais ou tem listas enormes | mitigada | Limite de 1 MB, só `.md`, `.markdown` e `.txt`, e recusa com aviso acima de 500 itens por lista |
-| A3 | Telas | I | O código, ou uma biblioteca, tenta enviar o roteiro para fora | mitigada em parte | `connect-src 'none'`, `form-action 'none'` e `img-src 'self'`; o lint proíbe chamadas de rede no código do app. A CSP não impede que um script malicioso troque de página levando dados no endereço |
+| A3 | Telas | I | O código, ou uma biblioteca, tenta enviar o roteiro para fora | mitigada em parte | `connect-src 'none'`, `form-action 'none'` e `img-src 'self'`; o lint barra as chamadas de rede comuns no código do app, com os limites descritos nas [regras](arquitetura/regras.md). A CSP não impede que um script malicioso troque de página levando dados no endereço |
 | A4 | Gravação | T/D | O dado salvo está danificado, ou não há espaço para gravar | mitigada | Validação ao carregar, cópia do original e aviso quando não salva. Sem a cópia, nada é gravado por cima até a pessoa escolher |
 | A5 | Gravação | T | Duas abas abertas apagam o trabalho uma da outra | mitigada em parte | A aba acompanha as mudanças da outra. Edições ao mesmo tempo ainda valem pela última gravação |
 | A6 | Navegador | I | Outra pessoa usa o mesmo computador ou perfil | aceita | Ver R1. O app oferece "Apagar meus dados" |

@@ -37,7 +37,7 @@ Pessoas em processo seletivo, em português, inglês, espanhol ou francês. Não
 
 | Requisito | Como se confere |
 |---|---|
-| Nenhum dado sai do navegador | CSP com `connect-src 'none'` e regra de lint contra chamadas de rede |
+| O app não envia dados pela rede. Eles só saem quando a pessoa exporta ou copia | CSP com `connect-src 'none'` e regra de lint contra as chamadas de rede comuns |
 | O roteiro exportado volta igual | Testes de ida e volta em `src/roadmap.test.ts` |
 | "Salvo" só aparece quando salvou | Testes de `src/storage.ts` e revisão |
 | Os quatro idiomas têm os mesmos textos | `src/i18n.test.ts` |

@@ -11,8 +11,16 @@ Leia antes de mudar `src/`. O motivo está no [ADR 0001](../adr/0001-stack-e-reg
 O `npm run lint` verifica, pelo `.oxlintrc.json`:
 
 - os imports das duas primeiras linhas da tabela;
-- `localStorage` e `sessionStorage` fora de `src/storage.ts`;
-- `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` e `sendBeacon` em qualquer arquivo de `src/`;
+- `window`, `document`, `navigator` e afins nos arquivos da primeira linha;
+- `localStorage` fora de `src/storage.ts`;
+- `sessionStorage`, `indexedDB`, `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` e `sendBeacon` em
+  qualquer arquivo de `src/`, direto ou por `window`, `globalThis` e `self`;
 - `dangerouslySetInnerHTML`.
+
+`tests/architecture.test.ts` insere cada violação e confere que o lint falha.
+
+**Limite:** o lint pega o uso comum, não quem tenta burlar. Um nome montado em tempo de execução, como
+`window['fet' + 'ch']`, passa, e bibliotecas de terceiros não são analisadas. Nesses casos, a CSP bloqueia
+a conexão, mas não o acesso ao armazenamento, que depende da revisão do PR.
 
 Os testes podem importar qualquer arquivo. Não desligue uma regra com comentário: mude o ADR.

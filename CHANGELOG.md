@@ -8,7 +8,7 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 ### Adicionado
 
 - PRD, modelo de ameaças, decisões técnicas e regras de arquitetura em `docs/`.
-- Lint verifica os imports entre arquivos, o acesso ao armazenamento, as chamadas de rede e o HTML injetado.
+- Lint verifica os imports entre arquivos, o acesso ao armazenamento, as chamadas de rede comuns e o HTML injetado, com testes das violações.
 
 ### Alterado
 

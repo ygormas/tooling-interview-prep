@@ -21,18 +21,36 @@
           "error",
           { "property": "localStorage", "message": "Use src/storage.ts." },
           { "property": "sessionStorage", "message": "Use src/storage.ts." },
+          { "property": "indexedDB", "message": "Use src/storage.ts." },
+          { "property": "fetch", "message": "O app não envia dados." },
+          { "property": "XMLHttpRequest", "message": "O app não envia dados." },
+          { "property": "WebSocket", "message": "O app não envia dados." },
+          { "property": "EventSource", "message": "O app não envia dados." },
           { "property": "sendBeacon", "message": "O app não envia dados." }
         ]
       }
     },
     {
       "files": ["src/roadmap.ts", "src/templates.ts", "src/i18n.ts"],
-      "rules": { "eslint/no-restricted-imports": ["error", { "patterns": [{ "regex": ".", "message": "Este arquivo não importa nada." }] }] }
+      "rules": {
+        "eslint/no-restricted-globals": ["error", "window", "globalThis", "self", "document", "navigator", "localStorage", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-imports": ["error", { "patterns": [{ "regex": ".", "message": "Este arquivo não importa nada." }] }]
+      }
     },
     {
       "files": ["src/storage.ts"],
       "rules": {
         "eslint/no-restricted-globals": ["error", "sessionStorage", "indexedDB", "fetch", "XMLHttpRequest", "WebSocket", "EventSource"],
+        "eslint/no-restricted-properties": [
+          "error",
+          { "property": "sessionStorage", "message": "O app só usa o localStorage." },
+          { "property": "indexedDB", "message": "O app só usa o localStorage." },
+          { "property": "fetch", "message": "O app não envia dados." },
+          { "property": "XMLHttpRequest", "message": "O app não envia dados." },
+          { "property": "WebSocket", "message": "O app não envia dados." },
+          { "property": "EventSource", "message": "O app não envia dados." },
+          { "property": "sendBeacon", "message": "O app não envia dados." }
+        ],
         "eslint/no-restricted-imports": ["error", { "patterns": [{ "group": ["*", "!./roadmap"], "message": "storage.ts só importa roadmap.ts." }] }]
       }
     }

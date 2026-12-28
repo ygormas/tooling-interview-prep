@@ -16,7 +16,7 @@
 
 ## Regras
 
-- Antes de mudar `src/`, leia `docs/arquitetura/regras.md`. O lint confere os imports, o acesso ao `localStorage` e as chamadas de rede.
+- Antes de mudar `src/`, leia `docs/arquitetura/regras.md`. O lint confere os imports, o acesso ao `localStorage` e as chamadas de rede comuns.
 - Escopo em `docs/prd.md`, ameaças em `docs/threat-model.md` e decisões em `docs/adr/`. Mudou uma decisão? Escreva um ADR novo.
 - Rode `npm run check` (lint, tipos, testes e build) antes de concluir uma mudança.
 - Não adicione login, servidor, rastreamento nem recurso externo sem decisão do dono. A CSP em `public/_headers` bloqueia conexões de propósito.

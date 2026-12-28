@@ -11,7 +11,7 @@ esses dados num servidor traria conta, retenção, atendimento a pedidos da LGPD
 ## Decisão
 
 Tudo fica no `localStorage` do navegador de cada pessoa. Não há login, banco, rastreamento nem
-chamada externa. A CSP bloqueia conexões, e o lint proíbe chamadas de rede no código.
+chamada externa. A CSP bloqueia conexões, e o lint barra as chamadas de rede comuns no código.
 
 Por isso o dono classificou o app na trilha M em 28/12/2026, mesmo com usuários externos.
 
