@@ -1,10 +1,22 @@
 # Interview Prep Studio
 
-Ferramenta de treino para entrevistas. Você importa um roteiro em Markdown e pratica com cronômetro, teleprompter e debriefing.
+## O que é
+
+Ferramenta de treino para entrevistas, também chamada de PrepStudio. Você importa um roteiro em Markdown e pratica com cronômetro, teleprompter e debriefing.
 
 *Interview practice tool: import a Markdown script and rehearse with a timer, a teleprompter and a debriefing form. The interface is available in Portuguese, English, Spanish and French.*
 
-> Projeto em desenvolvimento. A ferramenta vai receber ajustes ao longo do tempo.
+## Para quem
+
+Pessoas em processo seletivo que querem treinar as respostas em voz alta. Não precisa de conta.
+
+## Estado atual
+
+Versão 0.2.0, em desenvolvimento e aberta ao público. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+
+- [PRD](docs/prd.md): problema, escopo e o que fica de fora
+- [Modelo de ameaças](docs/threat-model.md)
+- [Decisões técnicas](docs/adr/)
 
 ## Como usar
 
@@ -20,7 +32,7 @@ Ferramenta de treino para entrevistas. Você importa um roteiro em Markdown e pr
 
 Os dois modelos, um exemplo fictício e o guia completo estão na primeira página do app. Use-o para treinar, não para ler respostas durante a entrevista.
 
-## Privacidade
+### Privacidade
 
 Roteiros e debriefings ficam só no `localStorage` do seu navegador. Não há login, servidor, banco de dados nem rastreamento, e a política de segurança do site bloqueia conexões externas.
 
@@ -28,7 +40,7 @@ Roteiros e debriefings ficam só no `localStorage` do seu navegador. Não há lo
 - Em computador compartilhado, use "Apagar meus dados" ao terminar.
 - Ao usar uma IA para gerar o roteiro, valem as regras de privacidade dela.
 
-## Desenvolvimento
+### Desenvolvimento
 
 Requer Node.js 24.
 
@@ -46,14 +58,25 @@ npm run check
 | `src/storage.ts` | Salva e recupera os dados no navegador |
 | `src/templates.ts` | Modelos e exemplo fictício |
 | `src/i18n.ts` | Textos nos quatro idiomas |
-| `src/App.tsx` | Telas |
+| `src/App.tsx`, `src/Stage.tsx`, `src/Modal.tsx` | Telas |
+
+Quem pode importar o quê está em [docs/arquitetura/regras.md](docs/arquitetura/regras.md), e o lint confere.
 
 No Windows, use uma pasta de caminho curto. Em caminhos muito longos, o TypeScript não encontra os próprios arquivos.
 
-## Publicação
-
-O site é estático. No Cloudflare Pages, use `npm run build` como comando e `dist` como pasta de saída. O arquivo `public/_headers` define os cabeçalhos de segurança, que o GitHub Pages não aplica.
-
-## Segurança
+### Segurança
 
 Veja [SECURITY.md](SECURITY.md). Nunca envie roteiros, currículos ou fichas reais ao repositório.
+
+## Onde está publicado
+
+https://entrevista.morettilabs.com.br, no Cloudflare Pages. Cada merge na `main` publica o site, e cada PR ganha uma prévia.
+
+O comando é `npm run build` e a pasta de saída é `dist`. O arquivo `public/_headers` define os cabeçalhos de segurança, que o GitHub Pages não aplica.
+
+## O que falta
+
+- Testar com leitor de tela.
+- Testar com roteiros gerados por IA em inglês, espanhol e francês.
+- Reduzir os controles do cabeçalho no computador.
+- Dividir `src/App.tsx`, que concentra as telas.
