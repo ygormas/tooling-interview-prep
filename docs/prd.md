@@ -4,7 +4,7 @@
 - Origem: claude · 2026-12-28
 - Revisão: chatgpt · 2026-12-29 · PRO-260
 - Trilha: M · ASVS L2
-- Versão descrita: 0.2.0. Este PRD foi escrito depois da primeira versão e registra o que o app já faz.
+- Versão descrita: 0.3.0. Este PRD foi escrito depois da primeira versão e registra o que o app já faz.
 
 ## Problema
 
