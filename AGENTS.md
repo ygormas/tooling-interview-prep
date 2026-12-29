@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| O que é | PrepStudio: treino de entrevistas a partir de um roteiro em Markdown |
+| O que é | Moretti Ready: treino de entrevistas a partir de um roteiro em Markdown |
 | Bucket | `tooling-` |
 | Tipo | `type-app` |
 | Visibilidade | **público** |

@@ -94,6 +94,7 @@ export function useStudio({ storage, output }: { storage: StoragePort; output: O
   // com ela, cada edição gravaria duas vezes.
   // oxlint-disable react/set-state-in-effect, react-hooks/exhaustive-deps
   useEffect(() => {
+    document.title = `Moretti Ready · ${t.pageTitle}`;
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
     if (jobsList.length) save(jobsList, activeJobId);

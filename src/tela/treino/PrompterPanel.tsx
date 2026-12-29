@@ -8,7 +8,7 @@ export default function PrompterPanel() {
     handlePrompterScroll
   } = useStudioContext();
   return (
-    <div className="max-w-4xl w-full mx-auto px-5 sm:px-10 py-5 flex-1 flex flex-col justify-between gap-4">
+    <div className="ready-prompter max-w-4xl w-full mx-auto px-5 sm:px-10 py-5 flex-1 flex flex-col justify-between gap-4">
       {currentQuestion && (
         <div className="space-y-4">
           {/* Linha Webcam Eye-Line Reading Zone + Contador Q1 (1 / 22) */}

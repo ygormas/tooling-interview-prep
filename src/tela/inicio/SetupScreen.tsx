@@ -24,20 +24,12 @@ export default function SetupScreen() {
 
       {/* Header do Setup */}
       <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-md ${
+        className={`md:sticky top-0 z-30 border-b backdrop-blur-md ${
           darkMode ? 'bg-[#0b1020]/90 border-slate-800' : 'bg-white/90 border-slate-200'
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-            </div>
-            <div>
-              <h1 className="font-bold text-sm sm:text-base leading-tight">PrepStudio • {t.setupTitle}</h1>
-            </div>
-          </div>
-
+          <img className="ready-brand" alt="Moretti Ready" src={darkMode ? '/horizontal-escuro.svg' : '/horizontal-claro.svg'} />
           <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
             {jobsList.length > 0 && (
               <button
@@ -74,6 +66,7 @@ export default function SetupScreen() {
             darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
+          <p className="ready-tag">{t.tagline}</p>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
               {t.setupBadge}
@@ -89,14 +82,14 @@ export default function SetupScreen() {
               </a>
               <button
                 onClick={openDemo}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl ready-action text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition"
               >
                 <Play className="w-4 h-4 fill-current" />
                 <span>{t.btnLoadDemo}</span>
               </button>
             </div>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold">{t.setupTitle}</h2>
+          <h1 className="text-xl sm:text-2xl font-bold">{t.setupTitle}</h1>
           <p className={`text-sm sm:text-base leading-relaxed max-w-4xl ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
             {t.setupIntro}
           </p>

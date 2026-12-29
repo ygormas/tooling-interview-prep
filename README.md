@@ -1,8 +1,10 @@
-# Interview Prep Studio
+# Moretti Ready
+
+*Sua história merece ser bem contada.*
 
 ## O que é
 
-Ferramenta de treino para entrevistas, também chamada de PrepStudio. Você importa um roteiro em Markdown e pratica com cronômetro, teleprompter e debriefing.
+O Moretti Ready é o novo nome do PrepStudio. Seus roteiros continuam disponíveis no mesmo navegador e endereço. Você importa um roteiro em Markdown e pratica com cronômetro, teleprompter e debriefing.
 
 *Interview practice tool: import a Markdown script and rehearse with a timer, a teleprompter and a debriefing form. The interface is available in Portuguese, English, Spanish and French.*
 
@@ -30,7 +32,7 @@ Versão 0.2.0, em desenvolvimento e aberta ao público. O que mudou em cada vers
 4. Confira se cada resposta é verdadeira e importe o arquivo.
 5. Leia o roteiro mais de uma vez e treine em voz alta.
 
-Os dois modelos, um exemplo fictício e o guia completo estão na primeira página do app. Use-o para treinar, não para ler respostas durante a entrevista.
+Os dois modelos, um exemplo fictício e o guia completo estão na primeira página do app. O exemplo em português fica disponível no histórico, fora dos indicadores e filtros de resultado. Use-o para treinar, não para ler respostas durante a entrevista.
 
 ### Privacidade
 

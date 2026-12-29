@@ -319,3 +319,43 @@ test.describe('celular', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 });
+
+test('a demonstração continua acessível sem somar um processo', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle(`Moretti Ready · ${t.pageTitle}`);
+  await page.getByRole('button', { name: t.btnLoadDemo }).click();
+  await openHistory(page);
+  await expect(page.getByText(t.demoNote)).toBeVisible();
+  await expect(page.getByText(t.statTotalJobs).locator('..')).toContainText('0');
+  await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(1)');
+});
+
+for (const width of [320, 375]) {
+  test(`cronômetro em francês cabe em ${width}px antes do foco`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto('/');
+    await page.getByRole('combobox').selectOption('fr');
+    await page.getByRole('button', { name: /Voir un exemple/ }).click();
+    const header = page.getByRole('banner');
+    await expect(header.getByRole('button', { name: 'Démarrer' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const name of ['Démarrer', 'Zéro']) {
+      await expect(header.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+    }
+  });
+}
+
+for (const [width, height] of [[1366, 768], [1280, 800]]) {
+  test(`navegação do exemplo visível ao abrir o treino em ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.getByRole('button', { name: t.btnLoadDemo }).click();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { name: 'Fale sobre você' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const name of [t.prevBtn, t.nextBtn]) {
+      await expect(main.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+    }
+    expect(await main.evaluate(el => el.scrollTop)).toBe(0);
+  });
+}
