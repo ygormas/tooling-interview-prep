@@ -70,10 +70,10 @@ export default function Insights() {
 
       {/* Feed de Lições Aprendidas ("Faria algo diferente?" + Feedbacks recebidos) */}
       <div className="space-y-3 pt-2 border-t border-slate-800/60">
-        <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
           <MessageSquareQuote className="w-4 h-4" />
           {t.lessonsFeedTitle}
-        </h3>
+        </h2>
 
         {historyInsights.lessons.length === 0 ? (
           <p className={`text-xs italic ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>

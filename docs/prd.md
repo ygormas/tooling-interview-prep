@@ -19,7 +19,7 @@ Pessoas em processo seletivo, em português, inglês, espanhol ou francês. Não
 
 | Capacidade | O que faz |
 |---|---|
-| Guia do processo | Explica as etapas e entrega os modelos de coleta e de roteiro, mais um exemplo fictício em português, disponível no histórico e excluído dos indicadores e filtros de resultado |
+| Guia do processo | Explica as etapas e entrega os modelos de coleta e de roteiro, mais um exemplo fictício em português, disponível no histórico. O exemplo e as cópias dele ficam fora dos indicadores e dos filtros de resultado |
 | Importação | Lê o roteiro em Markdown, por arquivo ou texto colado, e avisa o que faltou ou não reconheceu |
 | Treino | Cronômetro com meta de tempo, teleprompter, busca, perguntas prioritárias e frases de apoio |
 | Edição | Corrige as respostas no próprio app |

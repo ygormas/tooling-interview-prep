@@ -261,7 +261,7 @@ export function useStudio({ storage, output }: { storage: StoragePort; output: O
     triggerToast((await output.copy(text)) ? t.copiedToast : t.copyFailed);
   };
   const downloadMarkdownFile = output.download;
-  const downloadUnreadable = (raw: string) => output.download('prepstudio-copia.txt', raw);
+  const downloadUnreadable = (raw: string) => output.download('moretti-ready-copia.txt', raw);
 
   const historyInsights = useMemo(() => insights(jobsList), [jobsList]);
   const filteredJobsHistory = useMemo(() => filterJobs(jobsList, historyFilter), [jobsList, historyFilter]);

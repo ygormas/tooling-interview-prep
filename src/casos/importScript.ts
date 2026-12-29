@@ -4,6 +4,9 @@ import { MAX_MD_CHARS, createEmptyDebrief, exceedsLimits, parseRoadmap, type Deb
 
 export const DEMO_ID = 'job_demo';
 
+// O exemplo e as cópias dele, inclusive cópia de cópia.
+export const isExample = (job: Job) => job.id === DEMO_ID || job.fromExample === true;
+
 export type ImportResult =
   | { kind: 'rejected'; reason: 'fileSize' | 'noQuestions' | 'tooMany' }
   | { kind: 'existing'; job: Job }

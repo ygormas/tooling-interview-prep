@@ -139,3 +139,14 @@ it('o exemplo pode ser reaberto, mas não altera indicadores ou filtros de resul
   expect(filterJobs(list, 'positive')).toEqual([]);
   expect(filterJobs(list, 'all')).toHaveLength(2);
 });
+
+it('a cópia do exemplo, e a cópia da cópia, também ficam fora; a cópia de uma vaga real conta', () => {
+  const [copy] = duplicateJob([], job(DEMO_ID), 'c1', 5);
+  const [again] = duplicateJob([], copy, 'c2', 6);
+  const [real] = duplicateJob([], job('real'), 'r2', 7);
+  const list = [copy, again, real].map(j => ({ ...j, debrief: { ...j.debrief, finalResult: 'positive' as const } }));
+  expect(historyInsights(list)).toMatchObject({ total: 1, positive: 1 });
+  expect(filterJobs(list, 'positive').map(j => j.id)).toEqual(['r2']);
+  expect(filterJobs(list, 'all')).toHaveLength(3);
+  expect(real).not.toHaveProperty('fromExample');
+});

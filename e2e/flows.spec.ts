@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { BACKUP, KEY, SCRIPT, content, expect, importScript, question, stored, t, test } from './fixtures';
+import { texts } from '../src/conteudo/i18n';
 
 const openHistory = (page: Page) => page.getByRole('banner').getByRole('button', { name: t.myJobsBtn }).click();
 
@@ -243,6 +244,7 @@ test.describe('proteger os dados', () => {
       page.waitForEvent('download'),
       page.getByRole('alert').getByRole('button', { name: t.downloadCopy }).click()
     ]);
+    expect(download.suggestedFilename()).toBe('moretti-ready-copia.txt');
     expect(await content(download)).toBe('{quebrado');
     await expect(page.getByRole('alert')).toBeHidden();
     await page.reload();
@@ -330,6 +332,21 @@ test('a demonstração continua acessível sem somar um processo', async ({ page
   await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(1)');
 });
 
+test('a cópia do exemplo não soma nos indicadores, nem depois do debriefing e de recarregar', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: t.btnLoadDemo }).click();
+  await openHistory(page);
+  await page.getByTitle(t.duplicateJobBtn).click();
+  await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(2)');
+  await page.getByRole('button', { name: t.openDebriefBtn }).first().click();
+  await page.getByRole('button', { name: t.saveDebriefBtn }).click();
+  await page.reload();
+  await openHistory(page);
+  await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(2)');
+  await expect(page.getByText(t.statTotalJobs).locator('..')).toContainText('0');
+  await expect(page.getByRole('button', { name: t.filterPending })).toContainText('(0)');
+});
+
 for (const width of [320, 375]) {
   test(`cronômetro em francês cabe em ${width}px antes do foco`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 });
@@ -359,3 +376,34 @@ for (const [width, height] of [[1366, 768], [1280, 800]]) {
     expect(await main.evaluate(el => el.scrollTop)).toBe(0);
   });
 }
+
+for (const lang of ['pt', 'en', 'es', 'fr'] as const) {
+  test(`as cinco notas cabem em 320px antes do foco (${lang})`, async ({ page }) => {
+    const l = texts(lang);
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto('/');
+    await page.getByRole('combobox').selectOption(lang);
+    await page.getByRole('button', { name: l.btnLoadDemo }).click();
+    await page.getByRole('button', { name: l.optionsBtn, exact: true }).click();
+    await page.getByRole('banner').getByRole('button', { name: /^Debriefing/ }).click();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const n of [1, 2, 3, 4, 5]) {
+      const box = (await page.getByRole('button', { name: `${n}/5`, exact: true }).boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }
+    await page.getByRole('button', { name: '5/5', exact: true }).click();
+    await expect(page.getByRole('button', { name: '5/5', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+test('os títulos não pulam nível no início e no histórico', async ({ page }) => {
+  const levels = () => page.locator('h1, h2, h3, h4, h5, h6').evaluateAll(hs => hs.map(h => Number(h.tagName[1])));
+  const ordered = (ls: number[]) => ls[0] === 1 && ls.every((l, i) => i === 0 || l <= ls[i - 1] + 1);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  expect(ordered(await levels())).toBe(true);
+  await page.getByRole('button', { name: t.btnLoadDemo }).click();
+  await openHistory(page);
+  expect(ordered(await levels())).toBe(true);
+});

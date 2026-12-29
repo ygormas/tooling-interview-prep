@@ -1,4 +1,4 @@
-# Modelo de ameaças — PrepStudio
+# Modelo de ameaças — Moretti Ready
 
 - Data: 2026-12-28
 - Origem: claude · 2026-12-28
@@ -16,7 +16,7 @@ flowchart LR
   pessoa([Pessoa])
   ia["IA escolhida pela pessoa"]
   subgraph navegador["Navegador da pessoa"]
-    tela["Telas do PrepStudio"]
+    tela["Telas do Moretti Ready"]
     leitor["Leitura e validação do roteiro"]
     dados[("localStorage")]
   end

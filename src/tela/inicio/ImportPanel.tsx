@@ -17,7 +17,7 @@ export default function ImportPanel() {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold">{t.step3Title}</h3>
+          <h2 className="text-lg font-bold">{t.step3Title}</h2>
           <p className={`text-xs sm:text-sm ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             {t.step3Desc}
           </p>
