@@ -1,8 +1,8 @@
-import { DEMO_ID } from './importScript';
+import { isExample } from './importScript';
 import type { Job } from '../dominio/jobs';
 
 export function historyInsights(records: Job[]) {
-  const jobs = records.filter(j => j.id !== DEMO_ID);
+  const jobs = records.filter(j => !isExample(j));
   const total = jobs.length;
   const positive = jobs.filter(j => j.debrief.finalResult === 'positive').length;
   const negative = jobs.filter(j => j.debrief.finalResult === 'negative').length;
@@ -30,4 +30,4 @@ export function historyInsights(records: Job[]) {
 }
 
 export const filterJobs = (jobs: Job[], result: string) =>
-  result === 'all' ? jobs : jobs.filter(j => j.id !== DEMO_ID && j.debrief.finalResult === result);
+  result === 'all' ? jobs : jobs.filter(j => !isExample(j) && j.debrief.finalResult === result);

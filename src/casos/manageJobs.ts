@@ -1,14 +1,16 @@
 import type { Job } from '../dominio/jobs';
 import { createEmptyDebrief } from '../dominio/roadmap';
+import { isExample } from './importScript';
 
-// A cópia leva o roteiro e começa com o debriefing em branco.
+// A cópia leva o roteiro e começa com o debriefing em branco. A cópia do exemplo continua fora dos indicadores.
 export function duplicateJob(jobs: Job[], source: Job, id: string, now: number): Job[] {
   const copy: Job = {
     id,
     createdAt: now,
     updatedAt: now,
     roadmap: { ...source.roadmap, version: `${source.roadmap.version}-COPY` },
-    debrief: createEmptyDebrief()
+    debrief: createEmptyDebrief(),
+    ...(isExample(source) && { fromExample: true as const })
   };
   return [copy, ...jobs];
 }

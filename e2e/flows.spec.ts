@@ -332,6 +332,21 @@ test('a demonstração continua acessível sem somar um processo', async ({ page
   await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(1)');
 });
 
+test('a cópia do exemplo não soma nos indicadores, nem depois do debriefing e de recarregar', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: t.btnLoadDemo }).click();
+  await openHistory(page);
+  await page.getByTitle(t.duplicateJobBtn).click();
+  await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(2)');
+  await page.getByRole('button', { name: t.openDebriefBtn }).first().click();
+  await page.getByRole('button', { name: t.saveDebriefBtn }).click();
+  await page.reload();
+  await openHistory(page);
+  await expect(page.getByRole('button', { name: t.filterAll })).toContainText('(2)');
+  await expect(page.getByText(t.statTotalJobs).locator('..')).toContainText('0');
+  await expect(page.getByRole('button', { name: t.filterPending })).toContainText('(0)');
+});
+
 for (const width of [320, 375]) {
   test(`cronômetro em francês cabe em ${width}px antes do foco`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 });

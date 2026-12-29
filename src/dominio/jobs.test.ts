@@ -20,6 +20,14 @@ describe('vagas salvas', () => {
       .toEqual({ jobs, activeJobId: 'a', lang: 'pt', darkMode: true });
   });
 
+  it('guarda a marca de cópia do exemplo ao editar e ao reler, e ignora valor inválido', () => {
+    const copy: Job = { ...job('a'), fromExample: true };
+    const [edited] = upsertJob([copy], 'a', roadmap, createEmptyDebrief(), 9);
+    const read = (j: unknown) => parseStore(JSON.stringify({ jobs: [j] })).jobs[0];
+    expect(read(edited)).toEqual({ ...copy, updatedAt: 9 });
+    expect(read({ ...copy, fromExample: 'sim' })).toEqual(job('a'));
+  });
+
   it('atualiza no lugar, mantendo a criação, e põe a vaga nova no começo', () => {
     const next = upsertJob([job('a'), job('b')], 'b', roadmap, createEmptyDebrief(), 9);
     expect(next.map(j => [j.id, j.createdAt, j.updatedAt])).toEqual([['a', 1, 1], ['b', 1, 9]]);
