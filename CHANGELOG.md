@@ -15,9 +15,14 @@ Versionamento: [SemVer](https://semver.org/lang/pt-BR/).
 
 - Moretti Ready substitui a marca PrepStudio. A aba e as instruções de revisão acompanham o idioma da interface. Os dados anteriores continuam compatíveis (PRO-260).
 - O cronômetro reorganiza os controles em telas estreitas. O exemplo continua disponível sem alterar indicadores ou filtros de resultado.
-
+- O aviso do histórico diz que o exemplo também fica fora dos filtros por resultado. A cópia de dados ilegíveis baixa como `moretti-ready-copia.txt` (PRO-261).
 - Código dividido em camadas, com portas para o armazenamento e a saída de texto, casos de uso testados sem navegador e telas em componentes. O formato salvo não mudou.
 - README com as seções do padrão. O modelo de ameaças saiu do `SECURITY.md` e foi para `docs/`.
+
+### Corrigido
+
+- No debriefing, a nota 5 cabe na tela em celulares de 320 px (PRO-261).
+- Os títulos da tela inicial e do histórico seguem a ordem, sem pular nível (PRO-261).
 
 ## [0.2.0] - 2026-12-28
 

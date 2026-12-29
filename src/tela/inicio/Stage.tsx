@@ -28,7 +28,7 @@ export default function Stage({ dark, tone, tag, title, intro, steps, note, file
     >
       <div className="space-y-2">
         <span className={`inline-block rounded-lg border px-2.5 py-1 text-xs font-bold ${accent}`}>{tag}</span>
-        <h3 className="text-lg font-bold text-balance">{title}</h3>
+        <h2 className="text-lg font-bold text-balance">{title}</h2>
         <p className={`text-sm leading-relaxed ${muted}`}>{intro}</p>
       </div>
       <ol className="space-y-4">
@@ -38,7 +38,7 @@ export default function Stage({ dark, tone, tag, title, intro, steps, note, file
               {i + 1}
             </span>
             <div className="min-w-0 pt-0.5">
-              <h4 className="text-sm font-bold">{name}</h4>
+              <h3 className="text-sm font-bold">{name}</h3>
               <p className={`mt-1 text-sm leading-relaxed ${muted}`}>{body}</p>
             </div>
           </li>

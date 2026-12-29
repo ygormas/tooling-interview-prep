@@ -208,7 +208,7 @@ export default function DebriefPanel() {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {[1, 2, 3, 4, 5].map((starVal) => {
               const active = (debriefForm.selfScore || 4) >= starVal;
               return (
@@ -218,7 +218,7 @@ export default function DebriefPanel() {
                   aria-label={`${starVal}/5`}
                   aria-pressed={debriefForm.selfScore === starVal}
                   onClick={() => updateDebrief({ selfScore: starVal })}
-                  className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition ${
+                  className={`flex-1 justify-center px-1 sm:flex-none sm:px-3.5 py-2 rounded-xl border text-xs font-extrabold flex items-center gap-1.5 transition ${
                     active
                       ? 'bg-amber-500/20 border-amber-400 text-amber-400'
                       : darkMode

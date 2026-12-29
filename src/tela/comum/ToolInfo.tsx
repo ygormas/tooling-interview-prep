@@ -9,7 +9,7 @@ export default function ToolInfo() {
     <>
       {/* Recursos da ferramenta */}
       <section aria-label={t.toolTitle} className={`rounded-3xl border p-6 sm:p-8 ${darkMode ? 'bg-[#0d1323] border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
-        <h3 className="text-lg font-bold">{t.toolTitle}</h3>
+        <h2 className="text-lg font-bold">{t.toolTitle}</h2>
         <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
           {t.toolItems.map(([name, body]) => (
             <div key={name}>
