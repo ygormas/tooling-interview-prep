@@ -14,7 +14,7 @@ Pessoas em processo seletivo que querem treinar as respostas em voz alta. Não p
 
 ## Estado atual
 
-Versão 0.2.0, em desenvolvimento e aberta ao público. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
+Versão 0.3.0, em desenvolvimento e aberta ao público. O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md).
 
 - [PRD](docs/prd.md): problema, escopo e o que fica de fora
 - [Modelo de ameaças](docs/threat-model.md)
