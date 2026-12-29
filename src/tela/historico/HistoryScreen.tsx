@@ -1,4 +1,4 @@
-import { ArrowRight, FolderKanban, Plus } from 'lucide-react';
+import { ArrowRight, Plus } from 'lucide-react';
 import Overlays from '../comum/Overlays';
 import ToolInfo from '../comum/ToolInfo';
 import UtilityControls from '../comum/UtilityControls';
@@ -27,8 +27,8 @@ export default function HistoryScreen() {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
-              <FolderKanban className="w-5 h-5" />
+            <div className="p-2">
+              <img className="w-8" alt="Moretti Ready" src={darkMode ? '/simbolo-escuro.svg' : '/simbolo-claro.svg'} />
             </div>
             <div>
               <h1 className="font-bold text-sm sm:text-base leading-tight">{t.historyTitle}</h1>
@@ -57,6 +57,7 @@ export default function HistoryScreen() {
 
       <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
         <Insights />
+        {jobsList.length > historyInsights.total && <p className="text-sm">{t.demoNote}</p>}
 
         {/* Filtros e Lista de Vagas Salvas */}
         <section className="space-y-4">

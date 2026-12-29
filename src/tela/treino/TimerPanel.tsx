@@ -39,7 +39,7 @@ export default function TimerPanel() {
   const paceStatus = paceStyle(pace(timerSec, targetSeconds), t, darkMode);
   return (
     <div
-      className={`mx-auto rounded-2xl border px-4 sm:px-5 py-2 flex flex-col gap-1.5 transition-all ${
+      className={`ready-timer mx-auto rounded-2xl border px-4 sm:px-5 py-2 flex flex-col gap-1.5 transition-all ${
         darkMode ? 'bg-[#071118]' : 'bg-white'
       } ${paceStatus.capsuleBorder}`}
     >

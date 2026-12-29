@@ -132,3 +132,10 @@ describe('rever o histórico', () => {
     expect(filterJobs(jobs, 'all')).toBe(jobs);
   });
 });
+
+it('o exemplo pode ser reaberto, mas não altera indicadores ou filtros de resultado', () => {
+  const list = [job(DEMO_ID, { finalResult: 'positive', doDifferently: 'Exemplo' }), job('real')];
+  expect(historyInsights(list)).toEqual(historyInsights(list.slice(1)));
+  expect(filterJobs(list, 'positive')).toEqual([]);
+  expect(filterJobs(list, 'all')).toHaveLength(2);
+});

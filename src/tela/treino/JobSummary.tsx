@@ -10,7 +10,7 @@ export default function JobSummary() {
   return (
     <div className="flex w-full flex-col gap-1.5 md:w-auto md:min-w-[250px]">
       <div className="flex items-center gap-2 flex-wrap">
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+        <img className="m-2 w-8" alt="Moretti Ready" src={darkMode ? '/simbolo-escuro.svg' : '/simbolo-claro.svg'} />
         <span className="font-extrabold text-xs sm:text-sm tracking-wide uppercase">
           {roadmap.interviewer} • {roadmap.company}
         </span>
