@@ -344,3 +344,18 @@ for (const width of [320, 375]) {
     }
   });
 }
+
+for (const [width, height] of [[1366, 768], [1280, 800]]) {
+  test(`navegação do exemplo visível ao abrir o treino em ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.getByRole('button', { name: t.btnLoadDemo }).click();
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { name: 'Fale sobre você' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const name of [t.prevBtn, t.nextBtn]) {
+      await expect(main.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+    }
+    expect(await main.evaluate(el => el.scrollTop)).toBe(0);
+  });
+}

@@ -772,7 +772,7 @@ const GUIDE_I18N: Record<keyof typeof I18N, Guide> = {
     ]
   },
   en: {
-    setupIntro: 'Use your preferred AI to prepare your résumé and a script for the role. Then import the script here and practise your answers out loud.',
+    setupIntro: 'Use your preferred AI to prepare your resume and a script for the role. Then import the script here and practice your answers out loud.',
     wip: ['Work in progress', 'This tool is still being built and will keep changing over time.'],
     stage1Tag: 'Stage 1 · outside this tool',
     stage1Title: 'Prepare your resume with your AI tool',
@@ -842,7 +842,7 @@ const GUIDE_I18N: Record<keyof typeof I18N, Guide> = {
     ]
   },
   fr: {
-    setupIntro: 'Préparez votre CV et un scénario adapté au poste avec l’IA de votre choix. Importez ensuite le scénario ici et entraînez-vous à voix haute.',
+    setupIntro: 'Préparez votre CV et un script adapté au poste avec l’IA de votre choix. Importez ensuite le script ici et entraînez-vous à voix haute.',
     wip: ['En développement', 'Cet outil est encore en construction et évoluera au fil du temps.'],
     stage1Tag: 'Étape 1 · en dehors de l’outil',
     stage1Title: 'Préparez votre CV avec votre IA',
